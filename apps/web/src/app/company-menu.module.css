@@ -1,0 +1,59 @@
+.current {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--soft);
+  white-space: nowrap;
+  anchor-name: --companies;
+}
+
+.current:hover {
+  color: var(--ink);
+}
+
+.menu {
+  position: absolute;
+  inset: auto;
+  top: calc(anchor(bottom) + 12px);
+  right: anchor(right);
+  width: 290px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  position-anchor: --companies;
+}
+
+.menu button {
+  display: grid;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.menu button:hover {
+  background: var(--mist);
+}
+
+.menu strong {
+  font-weight: 550;
+}
+
+.menu span,
+.menu p {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.menu p {
+  padding: 10px 14px 8px;
+}
+
+@media (width < 1180px) {
+  .current span {
+    display: none;
+  }
+}

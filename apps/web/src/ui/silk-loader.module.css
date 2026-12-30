@@ -1,0 +1,22 @@
+.loader {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  animation: appear 0.4s 0.25s both;
+}
+
+.loader svg {
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  from {
+    transform: scaleY(0.35);
+  }
+}

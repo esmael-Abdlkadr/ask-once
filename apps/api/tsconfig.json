@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "lib": ["ESNext"],
+    "types": ["node"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/testing"],
+  "references": [
+    { "path": "../../packages/contract" },
+    { "path": "../../packages/engine" },
+    { "path": "../../packages/examples" }
+  ]
+}

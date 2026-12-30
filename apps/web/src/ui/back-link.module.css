@@ -1,0 +1,10 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--soft);
+}
+
+.back:hover {
+  color: var(--ink);
+}

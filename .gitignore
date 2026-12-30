@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-types
+*.tsbuildinfo
+.env
+data
+.expo
+apps/phone/ios
+apps/phone/android
+test-results
+playwright-report
+.DS_Store
+apps/phone/expo-env.d.ts
+.vercel

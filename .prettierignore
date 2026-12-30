@@ -1,0 +1,10 @@
+dist
+dist-types
+pnpm-lock.yaml
+apps/api/drizzle
+apps/phone/ios
+apps/phone/android
+apps/phone/.expo
+test-results
+playwright-report
+.vercel

@@ -1,0 +1,106 @@
+.panel {
+  display: grid;
+  gap: 18px;
+  padding-top: 40px;
+}
+
+.panel h2 {
+  font-size: 29px;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.panel h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.panel p {
+  color: var(--soft);
+  font-size: 19px;
+}
+
+.topics button,
+.topics a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: calc(100% + 32px);
+  min-height: 52px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  border-radius: var(--round);
+  font-size: 17px;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.topics button:hover,
+.topics a:hover,
+.topics button[aria-pressed='true'] {
+  background: var(--mist);
+}
+
+.topics span {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.next {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--soft);
+}
+
+.more:hover {
+  color: var(--ink);
+}
+
+.test {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 20px;
+}
+
+.test .score {
+  color: var(--ink);
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.score strong {
+  color: var(--good-ink);
+  font-weight: 620;
+}
+
+.test li {
+  display: flex;
+  gap: 8px;
+  padding: 5px 0;
+}
+
+.test li strong {
+  font-weight: 550;
+}
+
+.test li span {
+  color: var(--soft);
+}
+
+.test li span[data-to='asksOwner'] {
+  color: var(--wait-ink);
+}

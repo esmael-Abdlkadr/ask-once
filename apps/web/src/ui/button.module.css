@@ -1,0 +1,34 @@
+.strong {
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: var(--round);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 18px;
+  font-weight: 550;
+  transition:
+    background 0.15s,
+    scale 0.15s;
+}
+
+.strong:hover:not(:disabled) {
+  background: #2a2a2c;
+}
+
+.strong:active:not(:disabled) {
+  scale: 0.985;
+}
+
+.strong:disabled {
+  opacity: 0.45;
+}
+
+.quiet {
+  min-height: 44px;
+  color: var(--soft);
+  font-size: 17px;
+}
+
+.quiet:hover {
+  color: var(--ink);
+}

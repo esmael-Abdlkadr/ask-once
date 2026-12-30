@@ -1,0 +1,16 @@
+.maker {
+  display: grid;
+  gap: 16px;
+}
+
+.problem {
+  color: var(--wait-ink);
+  font-size: 17px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+}

@@ -1,0 +1,78 @@
+import type {
+  AskResult,
+  Company,
+  CustomerPage,
+  ExampleKey,
+  Invite,
+  LiveQuestion,
+  Rule,
+  RuleDraft,
+  Session,
+  TurnOnRule,
+} from '@ask-once/contract';
+import type { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import { AppModule } from '../app.module.js';
+import { CLOCK } from '../clock.js';
+import { OPEN_DATABASE } from '../db/db.module.js';
+import { openBuiltIn } from '../db/built-in.js';
+import { LANGUAGE_MODEL } from '../reading/language-model.js';
+
+export const mondayMorning = new Date('2026-12-14T06:41:00Z');
+export const timeZone = 'Africa/Addis_Ababa';
+
+export async function startApp() {
+  let now = mondayMorning;
+  const module = await Test.createTestingModule({ imports: [AppModule] })
+    .overrideProvider(OPEN_DATABASE)
+    .useValue(await openBuiltIn())
+    .overrideProvider(CLOCK)
+    .useValue(() => now)
+    .overrideProvider(LANGUAGE_MODEL)
+    .useValue(null)
+    .compile();
+  module.useLogger(false);
+  const app: INestApplication = module.createNestApplication();
+  await app.listen(0, '127.0.0.1');
+  const url = await app.getUrl();
+
+  const client = (token = '') => {
+    async function send(method: string, path: string, body?: unknown) {
+      const response = await fetch(`${url}/api${path}`, {
+        method,
+        headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      });
+      const text = await response.text();
+      return { status: response.status, body: text === '' ? null : (JSON.parse(text) as unknown) };
+    }
+    async function read<Output>(method: string, path: string, body?: unknown): Promise<Output> {
+      const reply = await send(method, path, body);
+      if (reply.status >= 400) {
+        throw new Error(`${method} ${path}: ${reply.status} ${JSON.stringify(reply.body)}`);
+      }
+      return reply.body as Output;
+    }
+    return {
+      send,
+      open: (example: ExampleKey) => read<Session>('POST', '/companies', { example, timeZone }),
+      join: (code: string) => read<Session>('POST', '/sessions', { code }),
+      company: () => read<Company>('GET', '/company'),
+      invites: () => read<Invite[]>('GET', '/invites'),
+      readRule: (about: TurnOnRule['about'], spoken: string) =>
+        read<RuleDraft>('POST', '/rules/read', { about, spoken }),
+      turnOn: (rule: TurnOnRule) => read<Rule>('POST', '/rules', rule),
+      ask: (body: unknown) => read<AskResult>('POST', '/questions', body),
+      waiting: () => read<LiveQuestion[]>('GET', '/questions/waiting'),
+      customer: (id: string) => read<CustomerPage>('GET', `/customers/${id}`),
+    };
+  };
+
+  return {
+    client,
+    close: () => app.close(),
+    setTime: (time: Date) => {
+      now = time;
+    },
+  };
+}

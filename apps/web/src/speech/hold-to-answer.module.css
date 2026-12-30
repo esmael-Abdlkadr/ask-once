@@ -1,0 +1,114 @@
+.answer {
+  display: grid;
+  gap: 18px;
+}
+
+.hold {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hold strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.microphone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  touch-action: none;
+  transition: scale 0.15s;
+  user-select: none;
+}
+
+.microphone:hover:not(:disabled) {
+  scale: 1.04;
+}
+
+.microphone:focus-visible {
+  border-radius: 50%;
+}
+
+.microphone[data-listening='true'] {
+  background: var(--wait);
+}
+
+.microphone[data-listening='true']::after {
+  position: absolute;
+  border: 2px solid var(--wait);
+  border-radius: 50%;
+  animation: listen 1.3s ease-out infinite;
+  content: '';
+  inset: 0;
+}
+
+.words {
+  font-size: clamp(24px, 2.1vw, 31px);
+  font-weight: 350;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.words[data-example='true'] {
+  color: var(--faint);
+}
+
+.problem {
+  color: var(--wait-ink);
+}
+
+.write {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.write:focus-within {
+  border-color: var(--ink);
+}
+
+.write input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  background: none;
+  outline: none;
+}
+
+.write input::placeholder {
+  color: var(--faint);
+}
+
+.write button {
+  min-height: 44px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.write button:disabled {
+  opacity: 0.4;
+}
+
+@keyframes listen {
+  to {
+    opacity: 0;
+    scale: 1.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .microphone[data-listening='true']::after {
+    animation: none;
+  }
+}

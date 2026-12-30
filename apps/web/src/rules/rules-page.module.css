@@ -1,0 +1,105 @@
+.page {
+  display: grid;
+  gap: 32px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 480px);
+  align-items: start;
+  gap: 80px;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  align-items: center;
+  gap: 24px;
+  margin: 0 -18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  transition: background 0.15s;
+}
+
+.list a:hover {
+  background: var(--mist);
+}
+
+.text {
+  display: grid;
+  gap: 3px;
+}
+
+.text small {
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.text strong {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.own {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.own > * {
+  max-width: 100%;
+}
+
+.own h2 {
+  font-size: 28px;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.own p {
+  color: var(--soft);
+  font-size: 18px;
+}
+
+.own > input {
+  width: 100%;
+  height: 58px;
+  border: 0;
+  border-bottom: 1px solid #d9dadd;
+  background: none;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  outline: none;
+}
+
+.own > input:focus {
+  border-color: var(--ink);
+}
+
+.own > input::placeholder {
+  color: var(--faint);
+}
+
+@media (width < 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .wave {
+    display: none;
+  }
+
+  .list a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

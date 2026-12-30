@@ -1,0 +1,56 @@
+.card {
+  position: relative;
+  animation: unfold 0.5s ease-out;
+}
+
+.card dl {
+  padding: 62px 0 0 76px;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 9px;
+  min-height: 37px;
+  padding: 5px 0;
+  font-size: 18px;
+}
+
+.line dt {
+  color: var(--soft);
+}
+
+.line dd {
+  min-width: 0;
+  font-weight: 500;
+}
+
+.line small {
+  margin-left: 8px;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.line input,
+.line select {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--faint);
+  background: none;
+  font-weight: 500;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

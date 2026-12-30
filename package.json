@@ -1,0 +1,35 @@
+{
+  "name": "ask-once",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.18.3",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "tsc -b && pnpm --parallel --filter @ask-once/api --filter @ask-once/web dev",
+    "build": "tsc -b && pnpm --filter @ask-once/web build",
+    "typecheck": "tsc -b && pnpm --filter @ask-once/phone typecheck",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "tsc -b && vitest run",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
+    "db:generate": "pnpm --filter @ask-once/api db:generate",
+    "build:online": "tsc -b && node tools/build-online.ts",
+    "db:migrate": "node --env-file-if-exists=.env apps/api/dist/migrate.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fast-check": "^5.0.1",
+    "prettier": "^3.10.3",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}

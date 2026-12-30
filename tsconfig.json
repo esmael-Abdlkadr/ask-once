@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/engine" },
+    { "path": "packages/silk" },
+    { "path": "packages/examples" },
+    { "path": "packages/contract" },
+    { "path": "apps/api" },
+    { "path": "apps/web" }
+  ]
+}

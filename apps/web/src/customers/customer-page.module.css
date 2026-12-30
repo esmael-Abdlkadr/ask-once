@@ -1,0 +1,116 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.relationship p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--soft);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 72px;
+  margin-top: 24px;
+}
+
+.left {
+  display: grid;
+  align-content: start;
+  gap: 38px;
+}
+
+.columns h2 {
+  margin-bottom: 14px;
+  font-size: 28px;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+}
+
+.agreed,
+.open {
+  display: grid;
+  gap: 16px;
+  font-size: 19px;
+}
+
+.agreed small,
+.open small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.open li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px;
+  align-items: center;
+  gap: 24px;
+}
+
+.nothing {
+  color: var(--soft);
+  font-size: 19px;
+}
+
+.story {
+  display: grid;
+  margin-bottom: 24px;
+}
+
+.story li {
+  position: relative;
+  display: grid;
+  padding: 0 0 20px 34px;
+  font-size: 18px;
+}
+
+.story li::before {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9da2a7;
+  content: '';
+}
+
+.story li:not(:last-child)::after {
+  position: absolute;
+  top: 16px;
+  bottom: -7px;
+  left: 4px;
+  width: 1px;
+  background: var(--line);
+  content: '';
+}
+
+.story li[data-rule='true']::before {
+  background: var(--good);
+}
+
+.story small {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.story strong {
+  font-weight: 550;
+}
+
+@media (width < 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+}

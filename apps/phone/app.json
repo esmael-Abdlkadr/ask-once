@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Ask Once",
+    "slug": "ask-once",
+    "version": "1.0.0",
+    "scheme": "askonce",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.askonce.phone",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "com.askonce.phone",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-front.png",
+        "backgroundColor": "#0a0a0a"
+      }
+    },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/icon.png" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        { "image": "./assets/splash.png", "imageWidth": 180, "backgroundColor": "#ffffff" }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Ask Once listens while you hold the button.",
+          "speechRecognitionPermission": "Ask Once turns your question into words."
+        }
+      ]
+    ],
+    "experiments": { "typedRoutes": true, "reactCompiler": true, "baseUrl": "/phone" }
+  }
+}

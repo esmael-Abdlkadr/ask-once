@@ -1,0 +1,182 @@
+.timeline {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) 92px;
+  column-gap: 26px;
+}
+
+.names,
+.waits {
+  padding-top: 40px;
+}
+
+.names li,
+.waits li {
+  display: flex;
+  align-items: center;
+}
+
+.names a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 18px;
+}
+
+.names a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 40px;
+  text-align: center;
+}
+
+.chart {
+  position: relative;
+}
+
+.waves {
+  position: absolute;
+  overflow: visible;
+}
+
+.playLine {
+  position: absolute;
+  top: -8px;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--ink);
+  will-change: transform;
+}
+
+.playLine::before {
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  content: '';
+}
+
+.waits li {
+  justify-content: flex-end;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.waits li[data-waiting='true'] {
+  color: var(--wait-ink);
+}
+
+.waits li[data-empty='true'] {
+  color: var(--faint);
+}
+
+.check {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin: -10.5px;
+  border-radius: 50%;
+  background: var(--good);
+  color: var(--paper);
+  animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.bubble {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 236px;
+  padding: 11px 15px 12px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  font-size: 14.5px;
+  line-height: 1.35;
+  translate: 0 -50%;
+  animation: arrive 0.25s ease-out;
+}
+
+.bubble::before {
+  position: absolute;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  content: '';
+  rotate: 45deg;
+}
+
+.bubble[data-side='right']::before {
+  left: -5px;
+}
+
+.bubble[data-side='left']::before {
+  right: -5px;
+}
+
+.bubble strong {
+  font-weight: 550;
+}
+
+.bubble em {
+  color: var(--wait-ink);
+  font-style: normal;
+}
+
+@keyframes pop {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@media (width < 700px) {
+  .timeline {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .waits {
+    display: none;
+  }
+
+  .names a {
+    gap: 8px;
+    font-size: 15px;
+  }
+
+  .days {
+    font-size: 13px;
+  }
+
+  .bubble {
+    max-width: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check,
+  .bubble {
+    animation: none;
+  }
+}

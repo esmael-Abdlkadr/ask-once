@@ -1,0 +1,116 @@
+.past {
+  display: grid;
+  gap: 16px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+  align-items: start;
+  gap: 72px;
+}
+
+.asked {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 250px 128px;
+  align-items: center;
+  gap: 20px;
+  min-height: 92px;
+}
+
+.words {
+  display: grid;
+  gap: 2px;
+}
+
+.words strong {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.words small {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.wait {
+  display: grid;
+  font-size: 19px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wait span {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.wait span[data-kind='answered'],
+.wait span[data-kind='asksPerson'] {
+  color: var(--good-ink);
+}
+
+.wait span[data-kind='asksOwner'] {
+  color: var(--wait-ink);
+}
+
+.preview {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+
+.preview strong {
+  color: var(--good-ink);
+  font-weight: 620;
+}
+
+.active {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.said {
+  margin-bottom: 12px;
+  font-size: 28px;
+  font-weight: 350;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+@media (width < 1380px) {
+  .row {
+    grid-template-columns: 38px minmax(0, 1fr) 128px;
+  }
+
+  .wave {
+    display: none;
+  }
+}
+
+@media (width < 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (width < 560px) {
+  .row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 4px 14px;
+  }
+
+  .wait {
+    display: flex;
+    grid-column: 2;
+    gap: 12px;
+  }
+}

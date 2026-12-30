@@ -1,0 +1,27 @@
+.page {
+  display: grid;
+  gap: 26px;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  align-items: start;
+  gap: 26px 64px;
+}
+
+.player {
+  grid-column: 1 / -1;
+  order: 1;
+}
+
+@media (width < 1180px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .player {
+    order: 0;
+  }
+}
