@@ -21,6 +21,7 @@ test('adds a customer, changes the phone and archives them', async ({ page }) =>
   await page.getByRole('button', { name: 'Change' }).click();
   await form.getByLabel('Phone').fill('+1 212 555 0199');
   await form.getByRole('button', { name: 'Save' }).click();
+  await expect(form).toBeHidden();
   await expect(page.getByRole('link', { name: '+1 212 555 0199' })).toBeVisible();
 
   await page.getByLabel('Write a note').fill('She called and wants a price.');

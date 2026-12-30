@@ -37,7 +37,9 @@ export function useSaveCustomer() {
       id === null
         ? request(customerPageSchema, 'POST', '/customers', details)
         : request(customerPageSchema, 'PUT', `/customers/${id}`, details),
-    onSuccess: (customer) => showCustomer(client, customer),
+    onSuccess: (customer) => {
+      showCustomer(client, customer);
+    },
   });
 }
 
@@ -46,7 +48,9 @@ export function useArchiveCustomer(id: string) {
   return useMutation({
     mutationFn: (isArchived: boolean) =>
       request(customerPageSchema, 'PUT', `/customers/${id}/archive`, { isArchived }),
-    onSuccess: (customer) => showCustomer(client, customer),
+    onSuccess: (customer) => {
+      showCustomer(client, customer);
+    },
   });
 }
 
@@ -77,7 +81,7 @@ export function refreshCustomers(client: QueryClient): Promise<unknown> {
   ]);
 }
 
-function showCustomer(client: QueryClient, customer: CustomerPage): Promise<unknown> {
+function showCustomer(client: QueryClient, customer: CustomerPage): void {
   client.setQueryData([...customersKey, customer.id], customer);
-  return refreshCustomers(client);
+  void refreshCustomers(client);
 }
