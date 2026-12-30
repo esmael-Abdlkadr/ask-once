@@ -8,7 +8,7 @@ Try it: https://ask-once-jade.vercel.app (no login needed)
 
 [![Watch the video](docs/pictures/video.png)](https://ask-once-jade.vercel.app/ask-once.mp4)
 
-[Watch the video](https://ask-once-jade.vercel.app/ask-once.mp4) (2 minutes, with voice). It shows the live app.
+[Watch the video](https://ask-once-jade.vercel.app/ask-once.mp4) (two and a half minutes, with voice). It shows the live app.
 
 All companies, names and numbers in the app are invented examples.
 
@@ -18,6 +18,8 @@ All companies, names and numbers in the app are invented examples.
 - **Deals:** a board from "New" to "Won" or "Lost". Drag a deal to move it. A deal that is quiet for too long says so.
 - **Tasks:** with a time, a person and a customer. The app reminds the owner while it is open. The team sees and finishes its tasks on the phone.
 - **Questions and rules:** the week as a video, rules from the owner's own words, and a test on an older week.
+
+![The deals board. The deal with Ruth has a new price by the rule](docs/pictures/deals.png)
 
 ## How "answer once" works
 
