@@ -8,6 +8,7 @@
   color: var(--soft);
   font-size: 15px;
   cursor: grab;
+  overflow-wrap: anywhere;
   transition:
     background 0.15s,
     opacity 0.15s;
@@ -47,8 +48,9 @@
 
 .price {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 9px;
+  gap: 0 9px;
   margin-top: 8px;
   font-size: 24px;
   font-weight: 550;

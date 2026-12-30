@@ -19,6 +19,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
+  min-width: 0;
   margin-left: auto;
 }
 
@@ -44,17 +45,28 @@
   padding: 8px 40px 40px;
 }
 
-@media (width < 900px) {
+@media (width < 1180px) {
+  .header {
+    gap: 20px;
+    padding: 0 28px;
+  }
+
+  .side {
+    gap: 16px;
+  }
+
+  .main {
+    padding: 8px 28px 36px;
+  }
+}
+
+@media (width < 1024px) {
   .header {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 4px 24px;
     height: auto;
     padding: 18px 20px 0;
-  }
-
-  .side {
-    gap: 16px;
   }
 
   .main {

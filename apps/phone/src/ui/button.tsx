@@ -28,11 +28,11 @@ export function Button({ children, isDisabled = false, look = 'strong', onPress 
 }
 
 const styles = StyleSheet.create({
-  button: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
+  button: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   strong: { backgroundColor: colors.ink, borderRadius: 16, minHeight: 58 },
   quiet: { minHeight: 48 },
   pressed: { opacity: 0.75 },
   disabled: { opacity: 0.4 },
-  strongWords: { color: colors.paper, fontFamily: fonts.medium, fontSize: 19 },
-  quietWords: { color: colors.soft },
+  strongWords: { color: colors.paper, fontFamily: fonts.medium, fontSize: 18, textAlign: 'center' },
+  quietWords: { color: colors.soft, textAlign: 'center' },
 });

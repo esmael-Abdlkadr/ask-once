@@ -55,7 +55,7 @@ export function Decision({ company, question, answer }: DecisionProps) {
   return (
     <View style={styles.decision}>
       <Words look="title">{words}</Words>
-      <Silk seed={seedOf(id)} width={width - sideSpace * 2} height={84} color="wait" />
+      <Silk seed={seedOf(id)} width={width - sideSpace * 2} height={64} color="wait" />
       <Words look="large">{whyYou(question)}</Words>
       <Words look="soft">
         {worker} asked you, {moment(askedAt)}.
@@ -141,6 +141,6 @@ function whyYou({ reason, limit }: LiveQuestion): string {
 }
 
 const styles = StyleSheet.create({
-  decision: { gap: 16, paddingTop: 8 },
+  decision: { gap: 14, paddingTop: 8 },
   center: { textAlign: 'center' },
 });

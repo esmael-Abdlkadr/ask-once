@@ -1,5 +1,6 @@
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 26px;
 }
 
@@ -13,7 +14,7 @@
 
 .board {
   display: grid;
-  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  grid-template-columns: repeat(5, minmax(170px, 1fr));
   gap: 30px;
   margin: 0 -8px;
   padding: 0 8px 12px;
@@ -24,9 +25,14 @@
   display: none;
 }
 
+@media (width < 1320px) {
+  .board {
+    gap: 20px;
+  }
+}
+
 @media (width < 760px) {
   .page {
-    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 

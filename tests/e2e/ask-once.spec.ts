@@ -1,5 +1,5 @@
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import { randomUUID } from 'node:crypto';
+import { expect, test, type Page } from '@playwright/test';
+import { openPhone } from './open-phone.ts';
 
 async function openWeek(page: Page): Promise<void> {
   await page.goto('/');
@@ -14,24 +14,6 @@ async function turnOnDiscountRule(page: Page): Promise<void> {
   await expect(page.getByText('4 of 5')).toBeVisible();
   await page.getByRole('button', { name: 'Turn on this rule' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Same week, with your rule.');
-}
-
-async function openPhone(page: Page, request: APIRequestContext, name: string) {
-  await page.getByRole('link', { name: 'Team', exact: true }).click();
-  const code = await page
-    .getByRole('listitem')
-    .filter({ hasText: name })
-    .locator('code')
-    .innerText();
-  const joined = await request.post('/api/sessions', { data: { code: code.replace(' ', '') } });
-  const { token } = (await joined.json()) as { token: string };
-  return async (words: string) => {
-    const asked = await request.post('/api/questions', {
-      data: { id: randomUUID(), words },
-      headers: { authorization: `Bearer ${token}` },
-    });
-    expect(asked.ok()).toBe(true);
-  };
 }
 
 test('plays the week, answers once and tests the rule on an older week', async ({ page }) => {

@@ -1,7 +1,12 @@
+.company {
+  min-width: 0;
+}
+
 .current {
   display: flex;
   align-items: center;
   gap: 5px;
+  max-width: 100%;
   color: var(--soft);
   white-space: nowrap;
   anchor-name: --companies;
@@ -9,6 +14,11 @@
 
 .current:hover {
   color: var(--ink);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .menu {
@@ -60,27 +70,28 @@
   border-top: 1px solid var(--line);
 }
 
-@media (width < 1180px) {
+@media (width < 1320px) {
+  .current {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 6px;
+    line-height: 1.25;
+    text-align: right;
+  }
+
   .example {
-    display: none;
+    grid-column: 1 / -1;
+    margin-right: 22px;
+    font-size: 12.5px;
   }
 }
 
 @media (width < 760px) {
-  .company {
-    min-width: 0;
-  }
-
   .current {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
     max-width: 210px;
     min-height: 44px;
     align-content: center;
-    column-gap: 6px;
     color: var(--ink);
-    line-height: 1.25;
-    text-align: right;
   }
 
   .current svg {
@@ -88,16 +99,7 @@
   }
 
   .example {
-    display: block;
-    grid-column: 1 / -1;
-    margin-right: 22px;
     color: var(--soft);
-    font-size: 12.5px;
-  }
-
-  .name {
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .menu > button {

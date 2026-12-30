@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhone } from './open-phone.ts';
 
 test.skip(!process.env.ONLINE_URL, 'The phone page is only in the online build.');
 
@@ -35,4 +36,20 @@ test('a visitor is Sara on the phone page and Mia answers the hard question', as
   await page.getByRole('link', { name: '1 question waits for you' }).click();
   await page.getByRole('button', { name: /Answer Sara/ }).click();
   await expect(phone.getByText(/No\b.*10%/).first()).toBeVisible();
+});
+
+test('the owner sees the whole answer on one phone screen', async ({ page, context, request }) => {
+  await page.goto('/');
+  const ask = await openPhone(page, request, 'Sara');
+  await ask('Daniel wants 15% off. Can I say yes?');
+  const opening = context.waitForEvent('page');
+  await page.getByRole('listitem').filter({ hasText: 'Mia' }).getByRole('link').click();
+  const phone = await opening;
+  await phone.setViewportSize({ width: 390, height: 800 });
+  await phone.getByRole('button', { name: 'Open' }).click();
+  const words = phone.getByText('Answer Sara and save the message');
+  await expect(words).toBeVisible();
+  expect((await words.boundingBox())?.height).toBeLessThan(30);
+  const tasks = await phone.getByRole('button', { name: /^Your tasks/ }).boundingBox();
+  expect((tasks?.y ?? 800) + (tasks?.height ?? 0)).toBeLessThanOrEqual(790);
 });
