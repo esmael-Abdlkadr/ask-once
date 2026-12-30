@@ -1,0 +1,45 @@
+.reminder {
+  position: fixed;
+  z-index: 10;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: calc(100vw - 56px);
+  padding: 18px 20px 18px 24px;
+  border-radius: 20px;
+  background: var(--ink);
+  box-shadow: var(--shadow);
+  color: var(--paper);
+}
+
+.reminder p {
+  display: grid;
+  margin-right: 14px;
+}
+
+.reminder small {
+  color: #ffa652;
+  font-size: 14px;
+}
+
+.reminder strong {
+  font-size: 18px;
+  font-weight: 550;
+}
+
+.reminder button {
+  min-height: 40px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.reminder .later {
+  color: #b9bdc2;
+  font-weight: 400;
+}
+
+.reminder button:hover {
+  color: var(--paper);
+}

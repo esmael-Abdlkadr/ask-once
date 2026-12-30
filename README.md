@@ -2,7 +2,7 @@
 
 A CRM for small service companies where the owner answers every question.
 
-The owner plays last week like a video and sees which questions came again and again. The owner says the answer once. From then on the team gets a clear yes on the phone, with proof. Only the hard questions still reach the owner.
+It has customers, leads, deals, tasks and notes, like every CRM. The special part is "answer once": the owner plays last week like a video and sees which questions came again and again. The owner says the answer once. From then on the team gets a clear yes on the phone, with proof. A yes to a discount goes straight into the deal and changes its price. Only the hard questions still reach the owner.
 
 Try it: https://ask-once-jade.vercel.app (no login needed)
 
@@ -12,12 +12,20 @@ Try it: https://ask-once-jade.vercel.app (no login needed)
 
 All companies, names and numbers in the app are invented examples.
 
-## How it works
+## What is inside
+
+- **Customers and leads:** add, change, search and archive. Phone, email, address and notes. Bring in a CSV file and download the list.
+- **Deals:** a board from "New" to "Won" or "Lost". Drag a deal to move it. A deal that is quiet for too long says so.
+- **Tasks:** with a time, a person and a customer. The app reminds the owner while it is open. The team sees and finishes its tasks on the phone.
+- **Questions and rules:** the week as a video, rules from the owner's own words, and a test on an older week.
+
+## How "answer once" works
 
 1. The owner plays last week and sees the questions that came again and again.
 2. The owner answers one of them once. The app reads the answer, makes a clear rule and shows every part of it. Nothing is on before the owner says so.
 3. The same week plays again with the rule. Then an older week plays that the rule never saw, to see if the rule is really good.
 4. The team asks on the phone. Inside the limit the answer is "Yes, you can." with the rule as proof. Outside the limit the question goes to the owner.
+5. If the customer has one open deal, the question belongs to it. The deal shows the new price and why: "10% off, by your rule".
 
 ![The phone app for the team and for the owner](docs/pictures/phones.png)
 
@@ -83,7 +91,7 @@ pnpm test:e2e
 pnpm build:online
 ```
 
-This makes `.vercel/output`. `vercel deploy --prebuilt --prod` puts it online. The project needs `DATABASE_URL`, and `pnpm db:migrate` prepares the database.
+This makes `.vercel/output`. `vercel deploy --prebuilt --prod` puts it online. The project needs `DATABASE_URL`. The server prepares and updates the database when it starts.
 
 ## Settings
 

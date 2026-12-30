@@ -1,12 +1,13 @@
-import type { Ask, Company, Measure } from '@ask-once/contract';
+import type { Ask, Measure } from '@ask-once/contract';
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import { useCompany } from '../api/queries';
 import type { Unsent } from '../outbox/create-outbox';
 import { outbox } from '../outbox/outbox';
 import { Button } from '../ui/button';
 import { colors, fonts } from '../ui/theme';
 import { Words } from '../ui/words';
+import { WhichCustomer } from './which-customer';
 
 type MissingDetailProps = {
   ask: Ask;
@@ -25,29 +26,6 @@ export function MissingDetail({ ask, state: { missing, topicId } }: MissingDetai
   }
   const unit = company.topics.find(({ id }) => id === topicId)?.measure?.unit;
   return <HowMuch ask={ask} unit={unit ? units[unit] : ''} />;
-}
-
-function WhichCustomer({ ask, customers }: { ask: Ask; customers: Company['customers'] }) {
-  return (
-    <>
-      <Words look="title">Which customer?</Words>
-      <Words look="soft">“{ask.words}”</Words>
-      <View>
-        {[...customers, { id: null, name: 'No customer' }].map(({ id, name }) => (
-          <Pressable
-            key={name}
-            accessibilityRole="button"
-            onPress={() => void outbox.put({ ...ask, customerId: id })}
-            style={({ pressed }) => [styles.customer, pressed && styles.pressed]}
-          >
-            <Words look="large" style={id === null && styles.none}>
-              {name}
-            </Words>
-          </Pressable>
-        ))}
-      </View>
-    </>
-  );
 }
 
 function HowMuch({ ask, unit }: { ask: Ask; unit: string }) {
@@ -78,9 +56,6 @@ function HowMuch({ ask, unit }: { ask: Ask; unit: string }) {
 }
 
 const styles = StyleSheet.create({
-  customer: { borderRadius: 14, marginHorizontal: -14, paddingHorizontal: 14, paddingVertical: 11 },
-  pressed: { backgroundColor: colors.mist },
-  none: { color: colors.soft },
   amount: {
     alignItems: 'center',
     borderBottomColor: colors.ink,

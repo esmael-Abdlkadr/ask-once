@@ -1,0 +1,32 @@
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.choices button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: var(--soft);
+  transition: background 0.15s;
+}
+
+.choices button:hover {
+  color: var(--ink);
+}
+
+.choices button[aria-pressed='true'] {
+  background: var(--mist);
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.choices span {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}

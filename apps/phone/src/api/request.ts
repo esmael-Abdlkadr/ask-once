@@ -29,7 +29,7 @@ function serverUrl(): string {
 
 export async function request<Output>(
   schema: ZodType<Output>,
-  method: 'GET' | 'POST',
+  method: 'GET' | 'POST' | 'PUT',
   path: string,
   body?: unknown,
 ): Promise<Output> {

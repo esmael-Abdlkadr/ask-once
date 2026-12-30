@@ -54,13 +54,24 @@ export function readPlainQuestion(
         (amounts.some(({ unit }) => unit === candidate.measure?.unit) ? 0.5 : 0),
     })),
   );
-  const named = customers.filter(({ name }) => says(words, name));
+  const named = customersIn(words, customers);
   const fitting = amounts.filter(({ unit }) => unit === topic?.measure?.unit);
   return {
     customerId: named.length === 1 ? (named[0]?.id ?? null) : null,
     topicId: topic?.id ?? null,
     amount: fitting.length === 1 ? (fitting[0]?.value ?? null) : null,
   };
+}
+
+function customersIn(words: string, customers: readonly KnownCustomer[]): KnownCustomer[] {
+  const byFullName = customers.filter(({ name }) => says(words, name));
+  if (byFullName.length > 0) {
+    return byFullName;
+  }
+  return customers.filter(({ name }) => {
+    const [first = ''] = name.split(' ');
+    return first.length > 2 && !smallWords.has(first.toLowerCase()) && says(words, first);
+  });
 }
 
 export function keywordsOf(question: string): string[] {

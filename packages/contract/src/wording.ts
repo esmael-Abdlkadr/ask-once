@@ -1,4 +1,5 @@
 import type { Deciders, Limit, Member } from './company.js';
+import type { Stage } from './deals.js';
 import type { LiveQuestion } from './questions.js';
 
 const minuteMs = 60_000;
@@ -8,9 +9,29 @@ export function amountText(unit: Limit['unit'], value: number): string {
     case 'percent':
       return `${value}%`;
     case 'dollars':
-      return `$${value.toLocaleString('en-US')}`;
+      return moneyText(value);
     case 'hours':
       return value >= 48 && value % 24 === 0 ? `${value / 24} days` : `${value} hours`;
+  }
+}
+
+export function moneyText(dollars: number): string {
+  const cents = Number.isInteger(dollars) ? 0 : 2;
+  return `$${dollars.toLocaleString('en-US', { minimumFractionDigits: cents, maximumFractionDigits: 2 })}`;
+}
+
+export function stageText(stage: Stage): string {
+  switch (stage) {
+    case 'new':
+      return 'New';
+    case 'talking':
+      return 'Talking';
+    case 'offer':
+      return 'Offer sent';
+    case 'won':
+      return 'Won';
+    case 'lost':
+      return 'Lost';
   }
 }
 

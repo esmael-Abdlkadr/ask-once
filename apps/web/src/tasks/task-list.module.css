@@ -1,0 +1,72 @@
+.list {
+  display: grid;
+}
+
+.list li {
+  display: flex;
+  gap: 16px;
+  padding: 11px 0;
+}
+
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.6px solid #b9bdc2;
+  border-radius: 50%;
+  color: transparent;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.check:hover {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.check:focus-visible {
+  border-radius: 50%;
+}
+
+.check[aria-checked='true'] {
+  border-color: var(--good);
+  background: var(--good);
+  color: var(--paper);
+}
+
+.text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.text button {
+  font-size: 19px;
+  text-align: left;
+}
+
+.text small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.text a {
+  text-decoration: underline;
+  text-decoration-color: #c9ccd0;
+  text-underline-offset: 3px;
+}
+
+.list [data-group='late'] .due {
+  color: var(--wait-ink);
+}
+
+.list [data-group='done'] .text button {
+  color: var(--faint);
+  text-decoration: line-through;
+}

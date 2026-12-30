@@ -15,12 +15,13 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { and, asc, eq } from 'drizzle-orm';
+import { and, asc, eq, isNull } from 'drizzle-orm';
 import type { SignedIn } from '../access/sessions.queries.js';
 import { CLOCK, type Clock } from '../clock.js';
 import { DATABASE } from '../db/db.module.js';
 import type { Database } from '../db/database.js';
 import { answer, customer, member, message, question, topic } from '../db/schema.js';
+import { onlyOpenDeal } from '../deals/deals.queries.js';
 import { Reader } from '../reading/reader.js';
 import { lockRulesThatAreOn, ruleView, rulesThatAreOn } from '../rules/rules.queries.js';
 import { askedBy, liveQuestions, waitsFor, withId } from './questions.queries.js';
@@ -135,7 +136,7 @@ export class QuestionsService {
       this.db
         .select({ id: customer.id, name: customer.name })
         .from(customer)
-        .where(eq(customer.companyId, companyId)),
+        .where(and(eq(customer.companyId, companyId), isNull(customer.archivedAt))),
     ]);
     if (request.customerId && !customers.some(({ id }) => id === request.customerId)) {
       throw new BadRequestException('We do not know this customer.');
@@ -171,6 +172,7 @@ export class QuestionsService {
           companyId: me.companyId,
           askedBy: me.id,
           askedAt: now,
+          dealId: await onlyOpenDeal(tx, asked.customerId),
           ruleId: outcome.ruleId,
           reason: reasonOf(outcome),
           waitsFor: await this.whoAnswers(tx, me.companyId, outcome),

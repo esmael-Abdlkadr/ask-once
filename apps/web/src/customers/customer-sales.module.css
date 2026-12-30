@@ -1,0 +1,43 @@
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.deals button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 96px;
+  align-items: baseline;
+  gap: 18px;
+  width: calc(100% + 28px);
+  margin: 0 -14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 19px;
+  text-align: left;
+}
+
+.deals button:hover {
+  background: var(--mist);
+}
+
+.deals strong {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.stage {
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.stage[data-stage='won'] {
+  color: var(--good-ink);
+}
+
+.nothing {
+  color: var(--soft);
+  font-size: 19px;
+}

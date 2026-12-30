@@ -61,12 +61,74 @@ export const customer = pgTable(
     companyId: companyId(),
     name: text().notNull(),
     about: text().notNull(),
+    kind: text({ enum: ['lead', 'customer'] })
+      .notNull()
+      .default('customer'),
+    phone: text(),
+    email: text(),
+    address: text(),
+    archivedAt: moment(),
     since: moment().notNull(),
     position: integer().notNull(),
     agreed: jsonb().$type<AgreedPoint[]>().notNull(),
     open: jsonb().$type<OpenPoint[]>().notNull(),
   },
   (table) => [index().on(table.companyId)],
+);
+
+export const deal = pgTable(
+  'deal',
+  {
+    id: id(),
+    companyId: companyId(),
+    customerId: uuid()
+      .notNull()
+      .references(() => customer.id, { onDelete: 'cascade' }),
+    title: text().notNull(),
+    amount: integer().notNull(),
+    stage: text({ enum: ['new', 'talking', 'offer', 'won', 'lost'] }).notNull(),
+    assignedTo: uuid()
+      .notNull()
+      .references(() => member.id, { onDelete: 'cascade' }),
+    lostBecause: text(),
+    createdAt: moment().notNull(),
+    movedAt: moment().notNull(),
+  },
+  (table) => [index().on(table.companyId), index().on(table.customerId)],
+);
+
+export const task = pgTable(
+  'task',
+  {
+    id: id(),
+    companyId: companyId(),
+    customerId: uuid().references(() => customer.id, { onDelete: 'cascade' }),
+    words: text().notNull(),
+    dueAt: moment().notNull(),
+    assignedTo: uuid()
+      .notNull()
+      .references(() => member.id, { onDelete: 'cascade' }),
+    createdAt: moment().notNull(),
+    doneAt: moment(),
+  },
+  (table) => [index().on(table.companyId, table.dueAt)],
+);
+
+export const note = pgTable(
+  'note',
+  {
+    id: id(),
+    companyId: companyId(),
+    customerId: uuid()
+      .notNull()
+      .references(() => customer.id, { onDelete: 'cascade' }),
+    writtenBy: uuid()
+      .notNull()
+      .references(() => member.id, { onDelete: 'cascade' }),
+    words: text().notNull(),
+    writtenAt: moment().notNull(),
+  },
+  (table) => [index().on(table.customerId)],
 );
 
 export const topic = pgTable(
@@ -142,6 +204,7 @@ export const question = pgTable(
     companyId: companyId(),
     customerId: uuid().references(() => customer.id, { onDelete: 'cascade' }),
     topicId: uuid().references(() => topic.id, { onDelete: 'cascade' }),
+    dealId: uuid().references(() => deal.id, { onDelete: 'set null' }),
     askedBy: uuid()
       .notNull()
       .references(() => member.id, { onDelete: 'cascade' }),

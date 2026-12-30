@@ -57,14 +57,26 @@ export class CompaniesService {
         .where(eq(topic.companyId, companyId))
         .orderBy(asc(topic.position)),
       this.db
-        .select({ id: customer.id, name: customer.name })
+        .select({ id: customer.id, name: customer.name, archivedAt: customer.archivedAt })
         .from(customer)
         .where(eq(customer.companyId, companyId))
         .orderBy(asc(customer.position)),
       rulesThatAreOn(this.db, companyId),
     ]);
     const { name, trade, timeZone } = found;
-    return { name, trade, timeZone, me, members, topics, customers, rules: rules.map(ruleView) };
+    return {
+      name,
+      trade,
+      timeZone,
+      me,
+      members,
+      topics,
+      customers: customers.map(({ archivedAt, ...known }) => ({
+        ...known,
+        isArchived: archivedAt !== null,
+      })),
+      rules: rules.map(ruleView),
+    };
   }
 
   private async removeOldCopies(now: Date): Promise<void> {

@@ -45,6 +45,9 @@ export const liveQuestionSchema = z.object({
     ])
     .nullable(),
   limit: limitSchema.nullable(),
+  deal: z
+    .object({ id: z.uuid(), title: z.string(), amount: z.int(), price: z.number().nullable() })
+    .nullable(),
   answer: givenAnswerSchema.nullable(),
   message: z.object({ words: z.string(), at: z.iso.datetime() }).nullable(),
 });

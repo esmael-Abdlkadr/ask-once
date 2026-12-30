@@ -1,7 +1,5 @@
 import {
   companySchema,
-  customerPageSchema,
-  customerSummarySchema,
   inviteSchema,
   liveQuestionSchema,
   ruleDraftSchema,
@@ -61,20 +59,6 @@ export function useWaiting() {
   return useSuspenseQuery(waitingQuery).data;
 }
 
-export function useCustomers() {
-  return useSuspenseQuery({
-    queryKey: ['customers'],
-    queryFn: () => request(z.array(customerSummarySchema), 'GET', '/customers'),
-  }).data;
-}
-
-export function useCustomer(id: string) {
-  return useSuspenseQuery({
-    queryKey: ['customers', id],
-    queryFn: () => request(customerPageSchema, 'GET', `/customers/${id}`),
-  }).data;
-}
-
 export function useInvites() {
   return useSuspenseQuery({
     queryKey: ['invites'],
@@ -122,6 +106,7 @@ export function useAnswer() {
       Promise.all([
         client.invalidateQueries(waitingQuery),
         client.invalidateQueries({ queryKey: ['customers'] }),
+        client.invalidateQueries({ queryKey: ['deals'] }),
       ]),
   });
 }

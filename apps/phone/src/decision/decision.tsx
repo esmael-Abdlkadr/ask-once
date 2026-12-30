@@ -1,6 +1,7 @@
 import {
   amountText,
   draftMessage,
+  moneyText,
   outsideLimitText,
   type Company,
   type LiveQuestion,
@@ -21,7 +22,7 @@ export function Decision({ company, question }: { company: Company; question: Li
   const answer = useAnswer();
   const width = usePageWidth();
   const { moment } = dates(company.timeZone);
-  const { id, amount, limit, words, askedAt } = question;
+  const { id, amount, limit, words, askedAt, deal } = question;
   const customer = company.customers.find((one) => one.id === question.customerId)?.name;
   const worker = company.members.find((one) => one.id === question.askedBy)?.name ?? '';
   const [isYes, setIsYes] = useState(false);
@@ -37,6 +38,12 @@ export function Decision({ company, question }: { company: Company; question: Li
       <Words look="soft">
         {worker} asked you, {moment(askedAt)}.
       </Words>
+      {deal && (
+        <Words>
+          {deal.title}, {moneyText(deal.amount)}.
+          {deal.price !== null && ` A yes makes it ${moneyText(deal.price)}.`}
+        </Words>
+      )}
       <View>
         <Choice
           isChosen={isYes}

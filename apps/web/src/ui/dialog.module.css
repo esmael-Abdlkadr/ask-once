@@ -1,0 +1,51 @@
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(10 10 10 / 28%);
+}
+
+.inside {
+  display: grid;
+  gap: 24px;
+  padding: 30px 32px 32px;
+}
+
+.inside header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.inside h2 {
+  font-size: 30px;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.inside header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border-radius: 50%;
+  color: var(--soft);
+}
+
+.inside header button:hover {
+  background: var(--mist);
+  color: var(--ink);
+}

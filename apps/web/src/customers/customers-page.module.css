@@ -1,6 +1,41 @@
 .page {
   display: grid;
-  gap: 28px;
+  gap: 24px;
+}
+
+.top,
+.actions,
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.top,
+.filter {
+  justify-content: space-between;
+}
+
+.filter input {
+  width: min(360px, 100%);
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--mist);
+  outline: none;
+}
+
+.filter input:focus {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+
+.nothing {
+  padding: 40px 0;
+  color: var(--soft);
+  font-size: 19px;
 }
 
 .list a {
@@ -31,8 +66,17 @@
   letter-spacing: -0.015em;
 }
 
-.since {
+.contact {
+  display: grid;
+  min-width: 0;
   color: var(--soft);
+  font-size: 15px;
+}
+
+.contact span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .waited {
@@ -50,7 +94,7 @@
   }
 
   .list svg,
-  .since,
+  .contact,
   .open {
     display: none;
   }

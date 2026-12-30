@@ -47,7 +47,7 @@ export const companySchema = z.object({
   me: memberSchema,
   members: z.array(memberSchema),
   topics: z.array(topicSchema),
-  customers: z.array(z.object({ id: z.uuid(), name: z.string() })),
+  customers: z.array(z.object({ id: z.uuid(), name: z.string(), isArchived: z.boolean() })),
   rules: z.array(ruleSchema),
 });
 

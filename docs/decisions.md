@@ -24,6 +24,30 @@ The phone makes the question id. When the internet is bad, it sends the same que
 
 A rule made from last week looks good on last week. So the app also plays an older week that the rule never saw, and shows every question that still needs the owner.
 
+## A question belongs to a deal only when it is clear
+
+If the customer has exactly one open deal, the question is linked to it. With two open deals the app does not guess. The price is never saved twice: the deal keeps the first price, and the discount comes from the answered question. So the deal can always show why the price is lower.
+
+## A won deal makes a customer
+
+A lead becomes a customer when the first deal is won, and the deal is written under "What we agreed". Leads and customers are one table, so nothing is copied and no history is lost.
+
+## Archive, not delete
+
+Customers are archived. Their old questions are proof for answers that the team got. Deals and tasks can be deleted.
+
+## Files are read in the browser
+
+The browser reads the CSV file, finds the columns and shows them before anything is sent. The server checks every line again. A line with a known phone or email is not added twice. If a line has no phone and no email, the name counts. In the download, a cell that looks like a formula is made harmless.
+
+## The team sees only its work
+
+A team member sees and finishes their own tasks. The customer list and the deals are for the owner. The phone gets the names of the customers, because a question needs them.
+
+## The server updates its database
+
+When the server starts, it runs new migrations behind a lock, so two servers that start together do not disturb each other.
+
 ## Nothing leaves the app
 
 This version saves messages to customers. It does not send them.
@@ -38,4 +62,4 @@ Vercel serves the web app, the phone app as a page under `/phone`, and the serve
 
 ## Not in this version
 
-Real WhatsApp and email, invoices, a calendar, phone calls, push messages, real accounts with passwords, and import of a company's own messages.
+Real WhatsApp and email, invoices, a calendar, phone calls, push messages, real accounts with passwords, and import of a company's own messages. Reminders come only while the app is open.

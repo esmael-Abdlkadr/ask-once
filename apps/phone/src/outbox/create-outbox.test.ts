@@ -15,6 +15,7 @@ const question: LiveQuestion = {
   waitsFor: [],
   reason: null,
   limit: null,
+  deal: null,
   answer: null,
   message: null,
 };

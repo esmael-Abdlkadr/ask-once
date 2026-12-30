@@ -6,7 +6,10 @@ import { ClockModule } from './clock.js';
 import { CompaniesController } from './companies/companies.controller.js';
 import { CompaniesService } from './companies/companies.service.js';
 import { CustomersController } from './customers/customers.controller.js';
+import { CustomersService } from './customers/customers.service.js';
 import { DbModule } from './db/db.module.js';
+import { DealsController } from './deals/deals.controller.js';
+import { DealsService } from './deals/deals.service.js';
 import { QuestionsController } from './questions/questions.controller.js';
 import { QuestionsService } from './questions/questions.service.js';
 import { Gemini, LANGUAGE_MODEL } from './reading/language-model.js';
@@ -14,6 +17,8 @@ import { Reader } from './reading/reader.js';
 import { RulesController } from './rules/rules.controller.js';
 import { RulesService } from './rules/rules.service.js';
 import { readSettings } from './settings.js';
+import { TasksController } from './tasks/tasks.controller.js';
+import { TasksService } from './tasks/tasks.service.js';
 import { WeeksController } from './weeks/weeks.controller.js';
 
 @Module({
@@ -21,16 +26,21 @@ import { WeeksController } from './weeks/weeks.controller.js';
   controllers: [
     CompaniesController,
     CustomersController,
+    DealsController,
     QuestionsController,
     RulesController,
     SessionsController,
+    TasksController,
     WeeksController,
   ],
   providers: [
     CompaniesService,
+    CustomersService,
+    DealsService,
     QuestionsService,
     Reader,
     RulesService,
+    TasksService,
     {
       provide: LANGUAGE_MODEL,
       useFactory: () => {

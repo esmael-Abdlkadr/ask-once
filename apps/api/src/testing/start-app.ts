@@ -2,12 +2,16 @@ import type {
   AskResult,
   Company,
   CustomerPage,
+  CustomerSummary,
+  Deal,
   ExampleKey,
   Invite,
   LiveQuestion,
   Rule,
   RuleDraft,
   Session,
+  Stage,
+  Task,
   TurnOnRule,
 } from '@ask-once/contract';
 import type { INestApplication } from '@nestjs/common';
@@ -65,6 +69,11 @@ export async function startApp() {
       ask: (body: unknown) => read<AskResult>('POST', '/questions', body),
       waiting: () => read<LiveQuestion[]>('GET', '/questions/waiting'),
       customer: (id: string) => read<CustomerPage>('GET', `/customers/${id}`),
+      customers: () => read<CustomerSummary[]>('GET', '/customers'),
+      deals: () => read<Deal[]>('GET', '/deals'),
+      moveDeal: (id: string, stage: Stage, lostBecause: string | null = null) =>
+        read<Deal>('PUT', `/deals/${id}/stage`, { stage, lostBecause }),
+      tasks: () => read<Task[]>('GET', '/tasks'),
     };
   };
 

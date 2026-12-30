@@ -1,3 +1,4 @@
+import './app/zod-without-eval';
 import '@fontsource-variable/geist';
 import './app/base.css';
 import { StrictMode } from 'react';

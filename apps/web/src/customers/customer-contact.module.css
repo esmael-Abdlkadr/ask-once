@@ -1,0 +1,45 @@
+.person {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.about {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  font-size: 17px;
+}
+
+.contact a {
+  text-decoration: underline;
+  text-decoration-color: #c9ccd0;
+  text-underline-offset: 4px;
+}
+
+.contact a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.contact span {
+  color: var(--soft);
+}
+
+.actions {
+  display: flex;
+  align-self: start;
+  gap: 24px;
+}
+
+@media (width < 760px) {
+  .person {
+    flex-wrap: wrap;
+  }
+}

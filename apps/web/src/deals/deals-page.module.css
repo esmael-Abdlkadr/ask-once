@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  gap: 26px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  gap: 30px;
+  margin: 0 -8px;
+  padding: 0 8px 12px;
+  overflow-x: auto;
+}

@@ -13,7 +13,7 @@ function waitOf({ askedAt, answeredAt }: ExampleQuestion): number {
   return minutesOf(answeredAt) - minutesOf(askedAt);
 }
 
-describe.each(exampleCompanies)('$name', ({ customers, topics, weeks, workers }) => {
+describe.each(exampleCompanies)('$name', ({ customers, sales, topics, weeks, workers }) => {
   it('only speaks about people and topics that exist', () => {
     for (const { customer, askedBy, topic } of weeks.flat()) {
       expect(customers.map(({ key }) => key)).toContain(customer);
@@ -28,6 +28,20 @@ describe.each(exampleCompanies)('$name', ({ customers, topics, weeks, workers })
     for (const question of weeks.flat()) {
       expect(waitOf(question)).toBeGreaterThan(0);
     }
+  });
+
+  it('sells only to people that exist', () => {
+    const people = [...customers, ...sales.leads].map(({ key }) => key);
+    const team = ['owner', ...workers.map(({ key }) => key)];
+    for (const { customer, assignedTo } of [...sales.deals, ...sales.tasks]) {
+      expect(team).toContain(assignedTo);
+      expect(customer === null || people.includes(customer)).toBe(true);
+    }
+    for (const { customer, writtenBy } of sales.notes) {
+      expect(people).toContain(customer);
+      expect(team).toContain(writtenBy);
+    }
+    expect(new Set(people).size).toBe(people.length);
   });
 
   it('has an older week for the test', () => {

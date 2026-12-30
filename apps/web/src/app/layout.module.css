@@ -30,6 +30,12 @@
   transition: color 0.15s;
 }
 
+.nav a span {
+  margin-left: 6px;
+  color: var(--wait-ink);
+  font-variant-numeric: tabular-nums;
+}
+
 .nav a:hover,
 .nav a[aria-current='page'] {
   color: var(--ink);
@@ -82,6 +88,7 @@
 @media (width < 900px) {
   .header {
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: 4px 24px;
     height: auto;
     padding: 18px 20px 0;
@@ -105,5 +112,16 @@
 
   .main {
     padding: 8px 20px 32px;
+  }
+}
+
+@media (width < 520px) {
+  .side {
+    display: contents;
+  }
+
+  .waiting {
+    order: 2;
+    width: 100%;
   }
 }

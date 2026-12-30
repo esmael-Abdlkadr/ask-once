@@ -1,0 +1,77 @@
+.step {
+  display: grid;
+  gap: 18px;
+}
+
+.drop {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 52px 24px;
+  border: 1.5px dashed #c9ccd0;
+  border-radius: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.drop:hover,
+.drop:focus-within {
+  border-color: var(--ink);
+  background: var(--mist);
+}
+
+.drop strong {
+  font-size: 19px;
+  font-weight: 550;
+}
+
+.drop span,
+.hint {
+  color: var(--soft);
+}
+
+.drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.preview {
+  display: grid;
+  gap: 8px;
+  color: var(--soft);
+}
+
+.preview li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.preview strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.problem {
+  color: var(--wait-ink);
+}
+
+.result {
+  font-size: 20px;
+}
+
+@media (width < 520px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

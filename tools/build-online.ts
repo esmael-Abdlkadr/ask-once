@@ -8,6 +8,7 @@ const output = `${root}.vercel/output`;
 const api = `${output}/functions/api.func`;
 const page = `${output}/static`;
 const phonePage = '/phone';
+const handler = 'api/dist/index.mjs';
 
 const securityHeaders = {
   'content-security-policy': [
@@ -53,7 +54,7 @@ await cp(`${root}apps/phone/dist`, `${page}${phonePage}`, { recursive: true });
 
 await build({
   entryPoints: [`${root}apps/api/dist/online.js`],
-  outfile: `${api}/index.mjs`,
+  outfile: `${api}/${handler}`,
   bundle: true,
   platform: 'node',
   target: 'node26',
@@ -65,9 +66,11 @@ await build({
   },
 });
 
+await cp(`${root}apps/api/drizzle`, `${api}/drizzle`, { recursive: true });
+
 const settings = {
   runtime: 'nodejs26.x',
-  handler: 'index.mjs',
+  handler,
   launcherType: 'Nodejs',
   shouldAddHelpers: false,
   maxDuration: 30,

@@ -2,15 +2,17 @@ import {
   companySchema,
   liveQuestionSchema,
   sessionSchema,
+  taskSchema,
   type Answer,
   type LiveQuestion,
 } from '@ask-once/contract';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { request } from './request';
-import { changeSession } from './session';
+import { changeSession, useSession } from './session';
 
 const everyMs = 3_000;
+const tasksEveryMs = 15_000;
 
 export function useCompany() {
   return useQuery({
@@ -32,6 +34,31 @@ export function useMyQuestions() {
     queryKey: ['mine'],
     queryFn: () => request(z.array(liveQuestionSchema), 'GET', '/questions/mine'),
     refetchInterval: everyMs,
+  });
+}
+
+export function useMyTasks() {
+  const memberId = useSession()?.member.id;
+  return useQuery({
+    queryKey: ['tasks'],
+    queryFn: () => request(z.array(taskSchema), 'GET', '/tasks'),
+    refetchInterval: tasksEveryMs,
+    select: (tasks) => {
+      const mine = tasks.filter(({ assignedTo }) => assignedTo === memberId);
+      return [
+        ...mine.filter(({ doneAt }) => doneAt === null),
+        ...mine.filter(({ doneAt }) => doneAt !== null),
+      ];
+    },
+  });
+}
+
+export function useFinishTask() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, isDone }: { id: string; isDone: boolean }) =>
+      request(taskSchema, 'PUT', `/tasks/${id}/done`, { isDone }),
+    onSettled: () => client.invalidateQueries({ queryKey: ['tasks'] }),
   });
 }
 

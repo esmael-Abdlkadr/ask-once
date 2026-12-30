@@ -1,3 +1,4 @@
+import { repairsSales } from './repairs-sales.js';
 import { past, type ExampleCompany } from './company.js';
 
 export const repairs: ExampleCompany = {
@@ -83,6 +84,7 @@ export const repairs: ExampleCompany = {
       open: [],
     },
   ],
+  sales: repairsSales,
   weeks: [
     [
       past(

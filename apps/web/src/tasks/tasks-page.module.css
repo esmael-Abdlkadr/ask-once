@@ -1,0 +1,56 @@
+.page {
+  display: grid;
+  gap: 28px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 88px;
+}
+
+.left {
+  display: grid;
+  align-content: start;
+  gap: 26px;
+}
+
+.left > div:first-child {
+  margin-left: -16px;
+}
+
+.columns h2 {
+  margin-bottom: 6px;
+  font-size: 26px;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+}
+
+.add {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.nothing {
+  color: var(--soft);
+  font-size: 19px;
+}
+
+.hint {
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.hint button {
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (width < 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}

@@ -3,12 +3,6 @@
   gap: 18px;
 }
 
-.person {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
 .relationship p {
   display: flex;
   justify-content: space-between;

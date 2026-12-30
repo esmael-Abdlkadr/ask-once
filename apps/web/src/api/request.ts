@@ -14,7 +14,7 @@ export class RequestProblem extends Error {
 
 export async function request<Output>(
   schema: ZodType<Output>,
-  method: 'GET' | 'POST' | 'DELETE',
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE',
   path: string,
   body?: unknown,
 ): Promise<Output> {

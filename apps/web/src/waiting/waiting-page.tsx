@@ -2,6 +2,7 @@ import {
   amountText,
   draftMessage,
   limitText,
+  moneyText,
   type Company,
   type LiveQuestion,
 } from '@ask-once/contract';
@@ -38,7 +39,7 @@ export function WaitingPage() {
 function Decision({ company, question }: { company: Company; question: LiveQuestion }) {
   const answer = useAnswer();
   const { moment } = useDates();
-  const { id, amount, limit, words, askedAt } = question;
+  const { id, amount, limit, words, askedAt, deal } = question;
   const customer = company.customers.find((one) => one.id === question.customerId);
   const worker = company.members.find((one) => one.id === question.askedBy)?.name ?? '';
   const [isYes, setIsYes] = useState(false);
@@ -55,6 +56,12 @@ function Decision({ company, question }: { company: Company; question: LiveQuest
       <p>
         {worker} asked you, {moment(askedAt)}. {whyYou(question)}
       </p>
+      {deal && (
+        <p>
+          It is about the deal “{deal.title}” for {moneyText(deal.amount)}.
+          {deal.price !== null && ` A yes makes it ${moneyText(deal.price)}.`}
+        </p>
+      )}
       <fieldset>
         <legend>Your answer</legend>
         <label>

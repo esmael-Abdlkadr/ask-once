@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     projects: [
       'packages/engine',
+      'packages/contract',
       'packages/silk',
       'packages/examples',
       'apps/api',

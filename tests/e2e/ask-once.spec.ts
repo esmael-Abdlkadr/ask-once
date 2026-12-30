@@ -62,6 +62,7 @@ test('only the hard question from a phone reaches the owner', async ({ page, req
   await ask('Daniel wants 15% off again. Can I say yes?');
   await page.getByRole('link', { name: '1 question waits for you' }).click();
   await expect(page.getByText('Omar asked you')).toBeVisible();
+  await expect(page.getByText('“Carpet cleaning” for $320. A yes makes it $272.')).toBeVisible();
   await expect(page.getByLabel('Message to Daniel')).toHaveValue(
     'Hi Daniel, I can do 10%. Is that OK for you?',
   );
@@ -71,6 +72,11 @@ test('only the hard question from a phone reaches the owner', async ({ page, req
   await page.getByRole('link', { name: 'Customers', exact: true }).click();
   await page.getByRole('link', { name: /Daniel/ }).click();
   await expect(page.getByText('Waits for the customer since')).toBeVisible();
+
+  await page.getByRole('link', { name: 'Deals', exact: true }).click();
+  const offers = page.getByRole('region', { name: 'Offer sent' });
+  await expect(offers.getByText('10% off, by your rule')).toBeVisible();
+  await expect(offers.getByRole('button', { name: /Ruth/ })).toContainText('$234');
 });
 
 test('changes and turns off a rule', async ({ page }) => {

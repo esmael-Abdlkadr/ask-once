@@ -1,0 +1,81 @@
+.card {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--mist);
+  color: var(--soft);
+  font-size: 15px;
+  cursor: grab;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+
+.card:hover {
+  background: #efeff1;
+}
+
+.card[data-moving='true'] {
+  opacity: 0.4;
+}
+
+.open {
+  display: grid;
+  color: var(--ink);
+  text-align: left;
+}
+
+.open::after {
+  position: absolute;
+  border-radius: 18px;
+  content: '';
+  inset: 0;
+}
+
+.open strong {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.title {
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.price s {
+  color: var(--faint);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.good {
+  color: var(--good-ink);
+}
+
+.wait {
+  color: var(--wait-ink);
+}
+
+a.wait {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: #f4c9a8;
+  text-underline-offset: 3px;
+}

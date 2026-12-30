@@ -4,6 +4,7 @@ import { AskScreen } from '../ask/ask-screen';
 import { WaitingQuestions } from '../decision/waiting-questions';
 import { HomeHeader } from '../ui/header';
 import { Screen } from '../ui/screen';
+import { TasksLink } from '../ui/tasks-link';
 
 export default function Home() {
   const session = useSession();
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <Screen header={<HomeHeader />}>
       <WaitingQuestions />
+      <TasksLink />
     </Screen>
   );
 }

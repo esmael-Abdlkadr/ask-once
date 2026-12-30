@@ -2,8 +2,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 import { CustomerPage } from '../customers/customer-page';
 import { CustomersPage } from '../customers/customers-page';
+import { DealsPage } from '../deals/deals-page';
 import { QuestionPage } from '../question/question-page';
 import { RulesPage } from '../rules/rules-page';
+import { TasksPage } from '../tasks/tasks-page';
 import { TeamPage } from '../team/team-page';
 import { WaitingPage } from '../waiting/waiting-page';
 import { WeekPage } from '../week/week-page';
@@ -27,6 +29,8 @@ const router = createBrowserRouter([
           { path: 'questions/:topicId', element: <QuestionPage /> },
           { path: 'customers', element: <CustomersPage /> },
           { path: 'customers/:id', element: <CustomerPage /> },
+          { path: 'deals', element: <DealsPage /> },
+          { path: 'tasks', element: <TasksPage /> },
           { path: 'rules', element: <RulesPage /> },
           { path: 'team', element: <TeamPage /> },
           { path: 'waiting', element: <WaitingPage /> },

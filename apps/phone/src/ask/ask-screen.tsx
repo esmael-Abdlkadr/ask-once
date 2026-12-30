@@ -8,6 +8,7 @@ import { useSpeech } from '../speech/use-speech';
 import { Button } from '../ui/button';
 import { HomeHeader } from '../ui/header';
 import { Screen } from '../ui/screen';
+import { TasksLink } from '../ui/tasks-link';
 import { colors, fonts } from '../ui/theme';
 import { Words } from '../ui/words';
 import { HoldButton } from './hold-button';
@@ -65,8 +66,8 @@ export function AskScreen() {
           onFocus={() => {
             setHasFocus(true);
           }}
-          onSubmitEditing={() => {
-            ask(question);
+          onSubmitEditing={({ nativeEvent }) => {
+            ask(nativeEvent.text.trim());
           }}
           placeholder="Or type it here"
           placeholderTextColor={colors.faint}
@@ -86,6 +87,7 @@ export function AskScreen() {
         )}
       </View>
       <View style={styles.links}>
+        <TasksLink />
         {waiting > 0 && (
           <Button
             look="quiet"

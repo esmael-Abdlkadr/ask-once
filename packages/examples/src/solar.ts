@@ -1,3 +1,4 @@
+import { solarSales } from './solar-sales.js';
 import { past, type ExampleCompany } from './company.js';
 
 export const solar: ExampleCompany = {
@@ -84,6 +85,7 @@ export const solar: ExampleCompany = {
       open: [],
     },
   ],
+  sales: solarSales,
   weeks: [
     [
       past(

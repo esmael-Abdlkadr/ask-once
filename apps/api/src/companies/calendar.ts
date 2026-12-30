@@ -14,6 +14,14 @@ export function momentIn(monday: Temporal.PlainDate, moment: string, timeZone: s
   return dateOf(date.toZonedDateTime({ timeZone, plainTime: Temporal.PlainTime.from(clock) }));
 }
 
+export function dayFrom(now: Date, days: number, clock: string, timeZone: string): Date {
+  const date = Temporal.Instant.fromEpochMilliseconds(now.getTime())
+    .toZonedDateTimeISO(timeZone)
+    .toPlainDate()
+    .add({ days });
+  return dateOf(date.toZonedDateTime({ timeZone, plainTime: Temporal.PlainTime.from(clock) }));
+}
+
 export function startOf(monday: Temporal.PlainDate, timeZone: string): Date {
   return dateOf(monday.toZonedDateTime(timeZone));
 }

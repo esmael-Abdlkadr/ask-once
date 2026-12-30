@@ -17,7 +17,13 @@ test('a visitor is Sara on the phone page and Mia answers the hard question', as
   const phone = await opening;
   await phone.getByRole('button', { name: 'Open' }).click();
 
-  await phone.getByLabel('Type your question').fill('Ruth wants 10% off. Can I say yes?');
+  await phone.getByRole('button', { name: 'Your tasks (1)' }).click();
+  const task = phone.getByRole('checkbox', { name: 'Take photos of the flats' });
+  await task.click();
+  await expect(task).toBeChecked();
+  await phone.getByRole('button', { name: 'Back' }).click();
+
+  await phone.getByLabel('Type your question').last().fill('Ruth wants 10% off. Can I say yes?');
   await phone.getByRole('button', { name: 'Ask', exact: true }).click();
   await expect(phone.getByText('Yes, you can.')).toBeVisible();
   await phone.getByRole('button', { name: 'Back' }).click();

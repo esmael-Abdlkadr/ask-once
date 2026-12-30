@@ -1,0 +1,32 @@
+.note {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.note:focus-within {
+  border-color: var(--ink);
+}
+
+.note input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  background: none;
+  font-size: 18px;
+  outline: none;
+}
+
+.note input::placeholder {
+  color: var(--faint);
+}
+
+.note button {
+  font-weight: 550;
+}
+
+.note button:disabled {
+  opacity: 0.35;
+}

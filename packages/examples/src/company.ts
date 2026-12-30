@@ -1,3 +1,5 @@
+import type { ExampleSales } from './sales.js';
+
 export type ExampleMeasure = {
   unit: 'percent' | 'dollars' | 'hours';
   bound: 'atMost' | 'atLeast';
@@ -41,6 +43,7 @@ export type ExampleCompany = {
   workers: readonly ExampleWorker[];
   topics: readonly ExampleTopic[];
   customers: readonly ExampleCustomer[];
+  sales: ExampleSales;
   weeks: readonly (readonly ExampleQuestion[])[];
 };
 
