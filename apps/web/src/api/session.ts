@@ -1,4 +1,4 @@
-const tokenKey = 'ask-once.token';
+const tokenKey = 'ask-once.company-token';
 
 export function savedToken(): string | null {
   return localStorage.getItem(tokenKey);
