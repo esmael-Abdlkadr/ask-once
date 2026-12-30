@@ -34,7 +34,7 @@ export function Layout() {
 
 function Header() {
   const { pathname } = useLocation();
-  const { name, me, timeZone } = useCompany();
+  const { isExample, name, me, timeZone } = useCompany();
   const now = useNow();
   const toDo = dueNow(useTasks(), me.id, now, timeZone).length;
   const waiting = useWaiting().length;
@@ -61,7 +61,7 @@ function Header() {
             {waiting === 1 ? '1 question waits for you' : `${waiting} questions wait for you`}
           </Link>
         )}
-        <CompanyMenu current={name} />
+        <CompanyMenu current={name} isExample={isExample} />
       </div>
     </header>
   );

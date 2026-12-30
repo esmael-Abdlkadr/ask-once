@@ -118,3 +118,16 @@
   font-size: 15px;
   text-align: center;
 }
+
+.delivery {
+  padding: 14px 18px;
+  border-radius: var(--round);
+  background: var(--mist);
+  color: var(--wait-ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.delivery[data-state='sent'] {
+  color: var(--good-ink);
+}

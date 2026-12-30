@@ -219,8 +219,11 @@ describe('a question from the phone', () => {
 
   it('goes to the owner after the last day of the rule', async () => {
     await sayRule(upToTen);
+    const invites = await mia.invites();
+    const code = invites.find(({ memberId }) => memberId === idOf('Sara'))?.code ?? '';
     app.setTime(new Date('2027-07-01T08:00:00Z'));
-    const { reason } = asked(await sara.ask({ id: randomUUID(), words: 'Ruth wants 5% off' }));
+    const saraLater = app.client((await app.client().join(code)).token);
+    const { reason } = asked(await saraLater.ask({ id: randomUUID(), words: 'Ruth wants 5% off' }));
     expect(reason).toBe('ruleEnded');
   });
 

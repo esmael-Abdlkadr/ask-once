@@ -1,12 +1,12 @@
 import type { Company, OpenCompany, Session } from '@ask-once/contract';
 import { exampleCompanies } from '@ask-once/examples';
 import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { asc, desc, eq, lt, notInArray, or } from 'drizzle-orm';
+import { and, asc, desc, eq, lt, notInArray, or } from 'drizzle-orm';
 import { startSession, type SignedIn } from '../access/sessions.queries.js';
 import { CLOCK, type Clock } from '../clock.js';
 import { DATABASE } from '../db/db.module.js';
 import type { Database } from '../db/database.js';
-import { company, customer, member, topic } from '../db/schema.js';
+import { company, customer, mailbox, member, topic } from '../db/schema.js';
 import { ruleView, rulesThatAreOn } from '../rules/rules.queries.js';
 import { isTimeZone } from './calendar.js';
 import { copyExample } from './example-copy.js';
@@ -40,9 +40,16 @@ export class CompaniesService {
     if (!found) {
       throw new NotFoundException();
     }
-    const [members, topics, customers, rules] = await Promise.all([
+    const isOwner = me.role === 'owner';
+    const [members, topics, customers, rules, mailboxes] = await Promise.all([
       this.db
-        .select({ id: member.id, name: member.name, title: member.title, role: member.role })
+        .select({
+          id: member.id,
+          name: member.name,
+          title: member.title,
+          role: member.role,
+          leftAt: member.leftAt,
+        })
         .from(member)
         .where(eq(member.companyId, companyId))
         .orderBy(asc(member.position)),
@@ -57,22 +64,32 @@ export class CompaniesService {
         .where(eq(topic.companyId, companyId))
         .orderBy(asc(topic.position)),
       this.db
-        .select({ id: customer.id, name: customer.name, archivedAt: customer.archivedAt })
+        .select({
+          id: customer.id,
+          name: customer.name,
+          email: customer.email,
+          archivedAt: customer.archivedAt,
+        })
         .from(customer)
         .where(eq(customer.companyId, companyId))
         .orderBy(asc(customer.position)),
       rulesThatAreOn(this.db, companyId),
+      this.db.select().from(mailbox).where(eq(mailbox.companyId, companyId)),
     ]);
-    const { name, trade, timeZone } = found;
+    const { name, trade, timeZone, isExample } = found;
+    const [mails] = isOwner ? mailboxes : [];
     return {
+      isExample,
       name,
       trade,
       timeZone,
       me,
-      members,
+      mailbox: mails ? { address: mails.address, works: mails.brokenAt === null } : null,
+      members: members.map(({ leftAt, ...person }) => ({ ...person, hasLeft: leftAt !== null })),
       topics,
-      customers: customers.map(({ archivedAt, ...known }) => ({
+      customers: customers.map(({ archivedAt, email, ...known }) => ({
         ...known,
+        email: isOwner ? email : null,
         isArchived: archivedAt !== null,
       })),
       rules: rules.map(ruleView),
@@ -83,11 +100,17 @@ export class CompaniesService {
     const newest = this.db
       .select({ id: company.id })
       .from(company)
+      .where(eq(company.isExample, true))
       .orderBy(desc(company.createdAt))
       .limit(companiesKept);
     await this.db
       .delete(company)
-      .where(or(lt(company.createdAt, daysBefore(now, daysKept)), notInArray(company.id, newest)));
+      .where(
+        and(
+          eq(company.isExample, true),
+          or(lt(company.createdAt, daysBefore(now, daysKept)), notInArray(company.id, newest)),
+        ),
+      );
   }
 }
 

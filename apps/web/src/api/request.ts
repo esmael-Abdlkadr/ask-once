@@ -12,6 +12,12 @@ export class RequestProblem extends Error {
   }
 }
 
+export function refusalIn(error: unknown): string | null {
+  return error instanceof RequestProblem && error.status >= 400 && error.status < 500
+    ? error.message
+    : null;
+}
+
 export async function request<Output>(
   schema: ZodType<Output>,
   method: 'GET' | 'POST' | 'PUT' | 'DELETE',

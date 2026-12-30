@@ -1,5 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import { CompanyPage } from '../company/company-page';
+import { GoogleReturnPage } from '../company/google-return-page';
 import { CustomerPage } from '../customers/customer-page';
 import { CustomersPage } from '../customers/customers-page';
 import { DealsPage } from '../deals/deals-page';
@@ -17,6 +19,7 @@ const client = new QueryClient({
 });
 
 const router = createBrowserRouter([
+  { path: '/google', element: <GoogleReturnPage />, errorElement: <Problem /> },
   {
     element: <Layout />,
     errorElement: <Problem />,
@@ -33,6 +36,7 @@ const router = createBrowserRouter([
           { path: 'tasks', element: <TasksPage /> },
           { path: 'rules', element: <RulesPage /> },
           { path: 'team', element: <TeamPage /> },
+          { path: 'company', element: <CompanyPage /> },
           { path: 'waiting', element: <WaitingPage /> },
           { path: '*', element: <Navigate to="/" replace /> },
         ],

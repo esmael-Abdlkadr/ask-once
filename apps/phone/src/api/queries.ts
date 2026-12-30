@@ -1,18 +1,23 @@
 import {
   companySchema,
+  emailSchema,
   liveQuestionSchema,
+  notReached,
   sessionSchema,
   taskSchema,
   type Answer,
+  type Email,
   type LiveQuestion,
+  type WriteEmail,
 } from '@ask-once/contract';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
-import { request } from './request';
+import { refusalIn, request } from './request';
 import { changeSession, useSession } from './session';
 
 const everyMs = 3_000;
 const tasksEveryMs = 15_000;
+const emailPatienceMs = 30_000;
 
 export function useCompany() {
   return useQuery({
@@ -86,12 +91,25 @@ export function useJoin() {
   });
 }
 
+type AnswerAndSend = Answer & { id: string; email: WriteEmail | null };
+
 export function useAnswer() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...answer }: Answer & { id: string }) =>
-      request(liveQuestionSchema, 'POST', `/questions/${id}/answer`, answer),
-    onSettled: () => client.invalidateQueries({ queryKey: ['waiting'] }),
+    mutationFn: async ({ id, email, ...answer }: AnswerAndSend): Promise<Email | null> => {
+      await request(liveQuestionSchema, 'POST', `/questions/${id}/answer`, answer);
+      return (
+        email &&
+        request(emailSchema, 'POST', '/emails', email, emailPatienceMs).catch((error: unknown) =>
+          notReached(email, refusalIn(error)),
+        )
+      );
+    },
+    onSettled: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: ['company'] }),
+        client.invalidateQueries({ queryKey: ['waiting'] }),
+      ]),
   });
 }
 

@@ -1,0 +1,46 @@
+.steps {
+  display: grid;
+  gap: 28px;
+  max-width: 680px;
+  margin: 6vh auto 0;
+}
+
+.steps ol {
+  display: grid;
+}
+
+.steps li a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 68px;
+  padding: 0 16px;
+  border-radius: var(--round);
+  font-size: 21px;
+  transition: background 0.15s;
+}
+
+.steps li a:hover {
+  background: var(--mist);
+}
+
+.steps li a > svg {
+  margin-left: auto;
+  color: var(--soft);
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1.5px solid #d5d8db;
+  border-radius: 50%;
+}
+
+.mark[data-done='true'] {
+  border-color: var(--good);
+  background: var(--good);
+  color: var(--paper);
+}

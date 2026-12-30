@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { emailSchema } from './emails.js';
 import { optionalText } from './text.js';
 
 export const customersInOneFile = 500;
@@ -37,6 +38,8 @@ export const customerPageSchema = customerSummarySchema.extend({
       since: z.iso.datetime(),
     }),
   ),
+  emails: z.array(emailSchema),
+  notSent: z.array(z.object({ questionId: z.uuid(), by: z.string(), words: z.string() })),
   story: z.array(
     z.object({ at: z.iso.datetime(), who: z.string(), words: z.string(), isRule: z.boolean() }),
   ),

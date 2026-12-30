@@ -1,10 +1,17 @@
 import {
   amountText,
+  answerButton,
+  answerEmail,
+  deliveryText,
   draftMessage,
+  lastLine,
   limitText,
   moneyText,
+  notStartedText,
+  receiverOf,
   type Company,
   type LiveQuestion,
+  type Receiver,
 } from '@ask-once/contract';
 import { useState } from 'react';
 import { useAnswer, useCompany, useWaiting } from '../api/queries';
@@ -15,12 +22,16 @@ import { seedOf } from '../ui/silk';
 import { SilkStrip } from '../ui/silk-strip';
 import styles from './waiting-page.module.css';
 
+type Answering = ReturnType<typeof useAnswer>;
+
 export function WaitingPage() {
   const company = useCompany();
   const [question, ...others] = useWaiting().toReversed();
+  const answer = useAnswer();
   if (!question) {
     return (
       <div className={styles.quiet}>
+        <Delivery answer={answer} />
         <SilkStrip seed={3} height={90} color="good" strength={0.6} />
         <PageTitle title="Nobody waits for you.">
           New questions from the phones come here.
@@ -30,14 +41,40 @@ export function WaitingPage() {
   }
   return (
     <div className={styles.page}>
-      <Decision key={question.id} company={company} question={question} />
+      <Delivery answer={answer} />
+      <Decision key={question.id} company={company} question={question} answer={answer} />
       {others.length > 0 && <p className={styles.after}>{others.length} more after this one.</p>}
     </div>
   );
 }
 
-function Decision({ company, question }: { company: Company; question: LiveQuestion }) {
-  const answer = useAnswer();
+function Delivery({ answer: { data, isError, isPending, variables } }: { answer: Answering }) {
+  if (isPending && variables.email) {
+    return (
+      <p className={styles.delivery} role="status">
+        Sending the email to {variables.email.to}
+      </p>
+    );
+  }
+  if (isError && variables.email) {
+    return (
+      <p className={styles.delivery} data-state="failed" role="alert">
+        {notStartedText(variables.email)}
+      </p>
+    );
+  }
+  return (
+    data && (
+      <p className={styles.delivery} data-state={data.state} role="status">
+        {deliveryText(data)}
+      </p>
+    )
+  );
+}
+
+type DecisionProps = { company: Company; question: LiveQuestion; answer: Answering };
+
+function Decision({ company, question, answer }: DecisionProps) {
   const { moment } = useDates();
   const { id, amount, limit, words, askedAt, deal } = question;
   const customer = company.customers.find((one) => one.id === question.customerId);
@@ -48,6 +85,19 @@ function Decision({ company, question }: { company: Company; question: LiveQuest
   const draft = customer ? draftMessage(question, customer.name, isYes) : '';
   const hasOffer = limit?.bound === 'atMost';
   const message = written ?? draft;
+  const receiver = receiverOf(company, question);
+
+  function send(chosen: Receiver | null) {
+    const text = message.trim();
+    answer.mutate({
+      id,
+      isYes,
+      words: note.trim() || null,
+      message: text || null,
+      email:
+        chosen && text ? answerEmail(crypto.randomUUID(), company, question, chosen, text) : null,
+    });
+  }
 
   return (
     <article className={styles.decision}>
@@ -108,7 +158,7 @@ function Decision({ company, question }: { company: Company; question: LiveQuest
           />
         </label>
       )}
-      {answer.error && (
+      {answer.error && answer.variables.id === id && (
         <p className={styles.problem} role="alert">
           {answer.error.message}
         </p>
@@ -116,12 +166,23 @@ function Decision({ company, question }: { company: Company; question: LiveQuest
       <Button
         disabled={answer.isPending}
         onClick={() => {
-          answer.mutate({ id, isYes, words: note.trim() || null, message: message.trim() || null });
+          send(receiver);
         }}
       >
-        {customer ? `Answer ${worker} and save the message` : `Answer ${worker}`}
+        {answerButton(worker, customer?.name, receiver)}
       </Button>
-      <small>This is an example company. Nothing leaves this app.</small>
+      {receiver && (
+        <Button
+          look="quiet"
+          disabled={answer.isPending}
+          onClick={() => {
+            send(null);
+          }}
+        >
+          Answer {worker}, send no email
+        </Button>
+      )}
+      {customer && <small>{lastLine(company, receiver)}</small>}
     </article>
   );
 }

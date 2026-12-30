@@ -1,14 +1,16 @@
+import { deliveryText, notStartedText } from '@ask-once/contract';
 import { StyleSheet, View } from 'react-native';
-import { useCompany, useWaiting } from '../api/queries';
+import { useAnswer, useCompany, useWaiting } from '../api/queries';
 import { Silk } from '../ui/silk';
 import { sideSpace } from '../ui/theme';
 import { Words } from '../ui/words';
-import { Decision } from './decision';
+import { Decision, type Answering } from './decision';
 import { usePageWidth } from '../ui/use-page-width';
 
 export function WaitingQuestions() {
   const company = useCompany();
   const waiting = useWaiting();
+  const answer = useAnswer();
   const width = usePageWidth();
   const problem = company.error ?? waiting.error;
   const [question, ...others] = waiting.data?.toReversed() ?? [];
@@ -16,7 +18,8 @@ export function WaitingQuestions() {
   if (company.data && question) {
     return (
       <>
-        <Decision key={question.id} company={company.data} question={question} />
+        <Delivery answer={answer} />
+        <Decision key={question.id} answer={answer} company={company.data} question={question} />
         {others.length > 0 && (
           <Words look="small" style={styles.center}>
             {others.length} more after this one.
@@ -27,6 +30,7 @@ export function WaitingQuestions() {
   }
   return (
     <View style={styles.quiet}>
+      <Delivery answer={answer} />
       <Silk
         seed={3}
         width={width - sideSpace * 2}
@@ -40,6 +44,18 @@ export function WaitingQuestions() {
         New questions from your team come here.
       </Words>
     </View>
+  );
+}
+
+function Delivery({ answer: { data, isError, isPending, variables } }: { answer: Answering }) {
+  if (isPending && variables.email) {
+    return <Words look="soft">Sending the email to {variables.email.to}</Words>;
+  }
+  if (isError && variables.email) {
+    return <Words look="problem">{notStartedText(variables.email)}</Words>;
+  }
+  return (
+    data && <Words look={data.state === 'sent' ? 'soft' : 'problem'}>{deliveryText(data)}</Words>
   );
 }
 

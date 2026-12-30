@@ -48,13 +48,37 @@ A team member sees and finishes their own tasks. The customer list and the deals
 
 When the server starts, it runs new migrations behind a lock, so two servers that start together do not disturb each other.
 
-## Nothing leaves the app
+## An email leaves only when the owner presses send
 
-This version saves messages to customers. It does not send them.
+The team can write a message to a customer, but only the owner sends it. The owner sees the address and the text first. An example company can never send.
+
+## One email goes out once
+
+The browser makes the id of an email. The server saves the email before it asks Gmail, so a double click or a second try finds the saved one. If Gmail does not answer, nobody knows if the email is out. Then the app says so and does not try again by itself.
+
+## The app can send, not read
+
+We ask Google only for the right to send. The key for Gmail is saved locked with AES-256-GCM, and the key for the lock is not in the database. "Disconnect" gives the key back to Google and deletes it.
+
+## Sign-in goes through Google
+
+There are no passwords in this app. Google sends a short code to the page, and the server changes it for the name and the address. A locked cookie makes sure that the answer belongs to the same browser. A sign-in ends after 30 days. "Sign out" ends it everywhere, also on the phone, because a phone can get lost.
+
+## A real team
+
+In a private company a code for the phone works once. A person who left cannot open the app any more, and their waiting questions and open tasks go to the owner. Their name stays, because old answers need it.
+
+## The database protects private companies
+
+Old example companies are removed. The database itself refuses to delete a private company, so an older version of the server cannot do it by mistake.
+
+## The first real week
+
+A private company has no invented numbers. "Last week" shows the questions that the owner really answered. Before that, the page shows the first steps.
 
 ## Example companies
 
-Every visitor gets a fresh copy with dates moved to last week. Copies do not see each other. A copy is removed after 30 days, and only the newest 1,000 stay, so the free database never fills up.
+Every visitor without a sign-in gets a fresh copy with dates moved to last week. Copies do not see each other. A copy is removed after 30 days, and only the newest 1,000 stay, so the free database never fills up.
 
 ## One address online
 
@@ -62,4 +86,4 @@ Vercel serves the web app, the phone app as a page under `/phone`, and the serve
 
 ## Not in this version
 
-Real WhatsApp and email, invoices, a calendar, phone calls, push messages, real accounts with passwords, and import of a company's own messages. Reminders come only while the app is open.
+Reading email, WhatsApp, invoices, a calendar, phone calls, push messages, and more than one owner in a company. Reminders come only while the app is open.

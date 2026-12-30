@@ -18,6 +18,7 @@ import {
 import { useMemo, useState } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router';
 import { useCompany, useWeeks } from '../api/queries';
+import { FirstSteps } from '../company/first-steps';
 import { useDates } from '../ui/dates';
 import { PageTitle } from '../ui/page-title';
 import { PlayerBar } from './player-bar';
@@ -35,6 +36,9 @@ export function WeekPage() {
   const week = useWeeks()[Number(weeksAgo) - 1];
   if (!week) {
     return <Navigate to="/weeks/1" replace />;
+  }
+  if (!company.isExample && weeksAgo === '1' && week.questions.length === 0) {
+    return <FirstSteps company={company} />;
   }
   const withRules = search.get('rules') === 'on' && company.rules.length > 0;
   return (
@@ -159,7 +163,7 @@ function Summary({
 }) {
   const { questions, answered, toPeople, waited, waitMs } = totalsOf(replayed);
   if (waited === questions) {
-    return `${customers} customers. ${hoursText(waitMs)} until your replies, added up.`;
+    return `${customers} ${customers === 1 ? 'customer' : 'customers'}. ${hoursText(waitMs)} until your replies, added up.`;
   }
   const people = new Set(
     replayed.flatMap(({ outcome }) =>
@@ -176,7 +180,8 @@ function Summary({
 
 function titleOf(rules: number, isOlder: boolean, questions: number): string {
   if (rules === 0) {
-    return `${isOlder ? 'The week before' : 'Last week'}, ${questions} questions waited for you.`;
+    const waited = questions === 1 ? '1 question' : `${questions} questions`;
+    return `${isOlder ? 'The week before' : 'Last week'}, ${waited} waited for you.`;
   }
   const yours = rules === 1 ? 'your rule' : 'your rules';
   return isOlder ? `An older week that ${yours} never saw.` : `Same week, with ${yours}.`;

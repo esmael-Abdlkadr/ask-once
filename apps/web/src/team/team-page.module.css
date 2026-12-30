@@ -3,6 +3,14 @@
   gap: 40px;
 }
 
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
 .list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -11,6 +19,7 @@
 
 .list li {
   display: grid;
+  align-content: start;
   justify-items: start;
 }
 

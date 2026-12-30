@@ -1,14 +1,20 @@
 import {
   amountText,
+  answerButton,
+  answerEmail,
   draftMessage,
+  lastLine,
   moneyText,
   outsideLimitText,
+  receiverOf,
   type Company,
   type LiveQuestion,
+  type Receiver,
 } from '@ask-once/contract';
+import * as Crypto from 'expo-crypto';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useAnswer } from '../api/queries';
+import { Pressable, StyleSheet, View } from 'react-native';
+import type { useAnswer } from '../api/queries';
 import { Button } from '../ui/button';
 import { dates } from '../ui/dates';
 import { MessageBox } from '../ui/message-box';
@@ -18,8 +24,11 @@ import { Words } from '../ui/words';
 import { Choice } from './choice';
 import { usePageWidth } from '../ui/use-page-width';
 
-export function Decision({ company, question }: { company: Company; question: LiveQuestion }) {
-  const answer = useAnswer();
+export type Answering = ReturnType<typeof useAnswer>;
+
+type DecisionProps = { company: Company; question: LiveQuestion; answer: Answering };
+
+export function Decision({ company, question, answer }: DecisionProps) {
   const width = usePageWidth();
   const { moment } = dates(company.timeZone);
   const { id, amount, limit, words, askedAt, deal } = question;
@@ -28,7 +37,20 @@ export function Decision({ company, question }: { company: Company; question: Li
   const [isYes, setIsYes] = useState(false);
   const [written, setWritten] = useState<string | null>(null);
   const message = written ?? (customer ? draftMessage(question, customer, isYes) : '');
+  const receiver = receiverOf(company, question);
   const offer = limit?.bound === 'atMost' ? `, offer ${amountText(limit.unit, limit.value)}` : '';
+
+  function send(chosen: Receiver | null) {
+    const text = message.trim();
+    answer.mutate({
+      id,
+      isYes,
+      words: null,
+      message: text || null,
+      email:
+        chosen && text ? answerEmail(Crypto.randomUUID(), company, question, chosen, text) : null,
+    });
+  }
 
   return (
     <View style={styles.decision}>
@@ -67,18 +89,35 @@ export function Decision({ company, question }: { company: Company; question: Li
       {customer && (
         <MessageBox label={`Message to ${customer}`} words={message} onChange={setWritten} />
       )}
-      {answer.error && <Words look="problem">{answer.error.message}</Words>}
+      {answer.error && answer.variables.id === id && (
+        <Words look="problem">{answer.error.message}</Words>
+      )}
       <Button
         isDisabled={answer.isPending}
         onPress={() => {
-          answer.mutate({ id, isYes, words: null, message: message.trim() || null });
+          send(receiver);
         }}
       >
-        {customer ? `Answer ${worker} and save it` : `Answer ${worker}`}
+        {answerButton(worker, customer, receiver)}
       </Button>
-      <Words look="small" style={styles.center}>
-        Example company. Nothing leaves this app.
-      </Words>
+      {receiver && (
+        <Pressable
+          accessibilityRole="button"
+          disabled={answer.isPending}
+          onPress={() => {
+            send(null);
+          }}
+        >
+          <Words look="soft" style={styles.center}>
+            Answer {worker}, send no email
+          </Words>
+        </Pressable>
+      )}
+      {customer && (
+        <Words look="small" style={styles.center}>
+          {lastLine(company, receiver)}
+        </Words>
+      )}
     </View>
   );
 }

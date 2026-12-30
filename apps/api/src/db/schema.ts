@@ -20,8 +20,16 @@ const companyId = () =>
     .notNull()
     .references(() => company.id, { onDelete: 'cascade' });
 
+export const account = pgTable('account', {
+  id: id(),
+  googleId: text().notNull().unique(),
+  email: text().notNull(),
+  createdAt: moment().notNull(),
+});
+
 export const company = pgTable('company', {
   id: id(),
+  isExample: boolean().notNull().default(true),
   name: text().notNull(),
   trade: text().notNull(),
   timeZone: text().notNull(),
@@ -39,6 +47,10 @@ export const member = pgTable(
     role: text({ enum: ['owner', 'worker'] }).notNull(),
     position: integer().notNull(),
     joinCode: text().notNull().unique(),
+    accountId: uuid()
+      .unique()
+      .references(() => account.id, { onDelete: 'set null' }),
+    leftAt: moment(),
   },
   (table) => [index().on(table.companyId)],
 );
@@ -248,3 +260,39 @@ export const message = pgTable('message', {
   words: text().notNull(),
   writtenAt: moment().notNull(),
 });
+
+export const mailbox = pgTable('mailbox', {
+  companyId: companyId().primaryKey(),
+  address: text().notNull(),
+  lockedKey: text().notNull(),
+  connectedAt: moment().notNull(),
+  brokenAt: moment(),
+});
+
+export const email = pgTable(
+  'email',
+  {
+    id: uuid().primaryKey(),
+    companyId: companyId(),
+    customerId: uuid()
+      .notNull()
+      .references(() => customer.id, { onDelete: 'cascade' }),
+    questionId: uuid().references(() => question.id, { onDelete: 'cascade' }),
+    writtenBy: uuid()
+      .notNull()
+      .references(() => member.id, { onDelete: 'cascade' }),
+    to: text().notNull(),
+    subject: text().notNull(),
+    words: text().notNull(),
+    state: text({ enum: ['sending', 'sent', 'failed', 'unclear'] }).notNull(),
+    problem: text(),
+    writtenAt: moment().notNull(),
+  },
+  (table) => [
+    index().on(table.companyId, table.writtenAt),
+    index().on(table.customerId),
+    uniqueIndex('one_email_for_a_question')
+      .on(table.questionId)
+      .where(sql`${table.state} <> 'failed'`),
+  ],
+);

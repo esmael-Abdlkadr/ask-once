@@ -11,9 +11,11 @@ import { CLOCK, type Clock } from '../clock.js';
 import { checkRoom } from '../db/checks.js';
 import { DATABASE } from '../db/db.module.js';
 import type { Database } from '../db/database.js';
-import { customer, deal, member, note, pastQuestion, topic } from '../db/schema.js';
+import { company, customer, deal, email, member, note, pastQuestion, topic } from '../db/schema.js';
 import { dealsFor } from '../deals/deals.queries.js';
 import { aboutCustomer, liveQuestions } from '../questions/questions.queries.js';
+import { emailsWhere } from '../emails/emails.queries.js';
+import { lastWeekOf } from '../weeks/weeks.queries.js';
 import { customerPage, customerSummary } from './customer-view.js';
 import { newCustomersOnly } from './known-customers.js';
 
@@ -27,49 +29,55 @@ export class CustomersService {
     @Inject(CLOCK) private readonly clock: Clock,
   ) {}
 
-  async all({ companyId }: SignedIn): Promise<CustomerSummary[]> {
-    const [customers, past, live] = await Promise.all([
+  async all({ companyId, id: ownerId }: SignedIn): Promise<CustomerSummary[]> {
+    const [customers, lastWeek, live] = await Promise.all([
       this.db
         .select()
         .from(customer)
         .where(eq(customer.companyId, companyId))
         .orderBy(asc(customer.position)),
-      this.db
-        .select()
-        .from(pastQuestion)
-        .where(and(eq(pastQuestion.companyId, companyId), eq(pastQuestion.weeksAgo, 1))),
+      lastWeekOf(this.db, companyId, this.clock()),
       liveQuestions(this.db, companyId),
     ]);
     return customers.map((row) =>
       customerSummary(
         row,
-        past.filter(({ customerId }) => customerId === row.id),
+        lastWeek.filter(({ customerId }) => customerId === row.id),
         live.filter(({ customerId }) => customerId === row.id),
+        ownerId,
       ),
     );
   }
 
-  async page({ companyId, id: memberId }: SignedIn, id: string): Promise<CustomerPage> {
+  async page({ companyId, id: ownerId }: SignedIn, id: string): Promise<CustomerPage> {
     const row = await this.row(companyId, id);
-    const [past, live, deals, notes, members, topics] = await Promise.all([
-      this.db
-        .select()
-        .from(pastQuestion)
-        .where(eq(pastQuestion.customerId, id))
-        .orderBy(asc(pastQuestion.askedAt)),
-      liveQuestions(this.db, companyId, aboutCustomer(id)),
-      dealsFor(this.db, companyId, memberId, eq(deal.customerId, id)),
-      this.db.select().from(note).where(eq(note.customerId, id)),
-      this.db.select().from(member).where(eq(member.companyId, companyId)),
-      this.db.select().from(topic).where(eq(topic.companyId, companyId)),
-    ]);
+    const [past, lastWeek, live, emails, isExample, deals, notes, members, topics] =
+      await Promise.all([
+        this.db
+          .select()
+          .from(pastQuestion)
+          .where(eq(pastQuestion.customerId, id))
+          .orderBy(asc(pastQuestion.askedAt)),
+        lastWeekOf(this.db, companyId, this.clock()),
+        liveQuestions(this.db, companyId, aboutCustomer(id)),
+        emailsWhere(this.db, eq(email.customerId, id), this.clock()),
+        this.isExample(companyId),
+        dealsFor(this.db, companyId, ownerId, eq(deal.customerId, id)),
+        this.db.select().from(note).where(eq(note.customerId, id)),
+        this.db.select().from(member).where(eq(member.companyId, companyId)),
+        this.db.select().from(topic).where(eq(topic.companyId, companyId)),
+      ]);
     return customerPage({
       row,
       past,
+      lastWeek: lastWeek.filter(({ customerId }) => customerId === id),
       live,
+      emails,
+      canSend: !isExample,
+      ownerId,
       deals,
       notes,
-      people: new Map(members.map((one) => [one.id, one.id === memberId ? 'You' : one.name])),
+      people: new Map(members.map((one) => [one.id, one.id === ownerId ? 'You' : one.name])),
       questions: new Map(topics.map((one) => [one.id, one.question])),
     });
   }
@@ -150,6 +158,14 @@ export class CustomersService {
       .update(customer)
       .set(changes)
       .where(and(eq(customer.id, id), eq(customer.companyId, companyId)));
+  }
+
+  private async isExample(companyId: string): Promise<boolean> {
+    const [found] = await this.db
+      .select({ isExample: company.isExample })
+      .from(company)
+      .where(eq(company.id, companyId));
+    return found?.isExample ?? true;
   }
 
   private async row(companyId: string, id: string) {

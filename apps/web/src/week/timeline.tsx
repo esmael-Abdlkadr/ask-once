@@ -94,6 +94,7 @@ export function Timeline({
           {width > 0 && (
             <>
               <Waves
+                days={span.days}
                 ribbons={ribbons}
                 width={width}
                 height={customers.length * rowHeight}
@@ -125,20 +126,26 @@ export function Timeline({
   );
 }
 
-type WavesProps = { ribbons: readonly Ribbon[]; width: number; height: number; playX: number };
+type WavesProps = {
+  days: number;
+  ribbons: readonly Ribbon[];
+  width: number;
+  height: number;
+  playX: number;
+};
 
-function Waves({ ribbons, width, height, playX }: WavesProps) {
+function Waves({ days, ribbons, width, height, playX }: WavesProps) {
   const clip = useId();
   return (
     <svg className={styles.waves} width={width} height={height} aria-hidden="true">
       <clipPath id={clip}>
         <rect x={-10} y={-60} width={playX + 10} height={height + 120} />
       </clipPath>
-      {[1, 2, 3, 4].map((day) => (
+      {Array.from({ length: days - 1 }, (_, index) => index + 1).map((day) => (
         <line
           key={day}
-          x1={(day / 5) * width}
-          x2={(day / 5) * width}
+          x1={(day / days) * width}
+          x2={(day / days) * width}
           y1={0}
           y2={height}
           stroke="var(--line)"

@@ -10,7 +10,7 @@ Try it: https://ask-once-jade.vercel.app (no login needed)
 
 [Watch the video](https://ask-once-jade.vercel.app/ask-once.mp4) (two and a half minutes, with voice). It shows the live app.
 
-All companies, names and numbers in the app are invented examples.
+All companies, names and numbers in the demo are invented examples.
 
 ## What is inside
 
@@ -18,6 +18,9 @@ All companies, names and numbers in the app are invented examples.
 - **Deals:** a board from "New" to "Won" or "Lost". Drag a deal to move it. A deal that is quiet for too long says so.
 - **Tasks:** with a time, a person and a customer. The app reminds the owner while it is open. The team sees and finishes its tasks on the phone.
 - **Questions and rules:** the week as a video, rules from the owner's own words, and a test on an older week.
+
+- **Your own company:** sign in with Google and get a private company with your own customers and your own team.
+- **Email:** connect your Gmail. An answer goes to the customer as a real email, but only when the owner presses send. The app cannot read your mail.
 
 ![The deals board. The deal with Ruth has a new price by the rule](docs/pictures/deals.png)
 
@@ -100,4 +103,6 @@ This makes `.vercel/output`. `vercel deploy --prebuilt --prod` puts it online. T
 Copy `.env.example` to `.env` if you want to change something.
 
 - `DATABASE_URL`: your own Postgres. Empty: a built-in Postgres in `apps/api/data`.
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `SECRET_KEY` (32 random bytes in base64): sign-in with Google and sending with Gmail. Empty: only the example companies.
+- `PUBLIC_URL`: the address of the web app. Google sends people back to `/google` there.
 - `GEMINI_API_KEY`: a language model reads the owner's words. Empty: plain code reads them.

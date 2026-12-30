@@ -31,7 +31,14 @@ export function AskedQuestion({ company, question }: AskedQuestionProps) {
       <Wave question={question} />
       <Words look="large">{reasonOf(question, answer, customer)}</Words>
       <Proof company={company} answer={answer} />
-      {customer && <WriteToCustomer question={question} answer={answer} customer={customer} />}
+      {customer && (
+        <WriteToCustomer
+          isExample={company.isExample}
+          question={question}
+          answer={answer}
+          customer={customer}
+        />
+      )}
     </>
   );
 }

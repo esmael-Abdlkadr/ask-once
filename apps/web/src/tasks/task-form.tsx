@@ -46,11 +46,13 @@ export function TaskForm({ task, customerId, onSaved }: TaskFormProps) {
           defaultValue={fieldValue(task ? Date.parse(task.dueAt) : nextFullHour(now))}
         />
         <SelectField label="Who" name="assignedTo" defaultValue={task?.assignedTo ?? me.id}>
-          {members.map(({ id, name }) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
+          {members
+            .filter(({ id, hasLeft }) => !hasLeft || id === task?.assignedTo)
+            .map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
         </SelectField>
       </FieldPair>
       <SelectField label="Customer" name="customerId" defaultValue={chosenCustomer}>

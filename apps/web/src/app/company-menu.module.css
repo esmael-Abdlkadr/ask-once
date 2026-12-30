@@ -26,7 +26,7 @@
   position-anchor: --companies;
 }
 
-.menu button {
+.menu > button {
   display: grid;
   width: 100%;
   padding: 11px 14px;
@@ -34,7 +34,7 @@
   text-align: left;
 }
 
-.menu button:hover {
+.menu > button:hover {
   background: var(--mist);
 }
 
@@ -42,7 +42,7 @@
   font-weight: 550;
 }
 
-.menu span,
+.menu > button span,
 .menu p {
   color: var(--soft);
   font-size: 14px;
@@ -50,6 +50,14 @@
 
 .menu p {
   padding: 10px 14px 8px;
+}
+
+.own {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 18px 14px 12px;
+  border-top: 1px solid var(--line);
 }
 
 @media (width < 1180px) {

@@ -27,17 +27,24 @@ function serverUrl(): string {
   return process.env.EXPO_PUBLIC_API_URL ?? `http://${developmentHost}:3200`;
 }
 
+export function refusalIn(error: unknown): string | null {
+  return error instanceof RequestProblem && error.status >= 400 && error.status < 500
+    ? error.message
+    : null;
+}
+
 export async function request<Output>(
   schema: ZodType<Output>,
   method: 'GET' | 'POST' | 'PUT',
   path: string,
   body?: unknown,
+  waitsMs = patienceMs,
 ): Promise<Output> {
   const token = currentSession()?.token;
   const controller = new AbortController();
   const timer = setTimeout(() => {
     controller.abort();
-  }, patienceMs);
+  }, waitsMs);
   try {
     const response = await fetch(`${serverUrl()}/api${path}`, {
       method,

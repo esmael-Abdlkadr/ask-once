@@ -39,6 +39,15 @@ export function SelectField({
   );
 }
 
+export function TextArea({ label, ...area }: ComponentProps<'textarea'> & { label: string }) {
+  return (
+    <label className={styles.field}>
+      <span>{label}</span>
+      <textarea {...area} />
+    </label>
+  );
+}
+
 export function FieldPair({ children }: { children: ReactNode }) {
   return <div className={styles.pair}>{children}</div>;
 }

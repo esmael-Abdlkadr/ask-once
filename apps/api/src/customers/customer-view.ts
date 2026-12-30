@@ -6,40 +6,67 @@ import {
   type CustomerPage,
   type CustomerSummary,
   type Deal,
+  type Email,
+  type EmailState,
   type LiveQuestion,
 } from '@ask-once/contract';
+import type { SavedEmail } from '../emails/emails.queries.js';
 import type { customer, note, pastQuestion } from '../db/schema.js';
 
 type CustomerRow = typeof customer.$inferSelect;
 type NoteRow = typeof note.$inferSelect;
 type PastRow = typeof pastQuestion.$inferSelect;
+type Asked = Pick<PastRow, 'askedAt' | 'answeredAt'>;
 type Names = ReadonlyMap<string, string>;
 
 export type CustomerHistory = {
   row: CustomerRow;
   past: readonly PastRow[];
+  lastWeek: readonly Asked[];
   live: readonly LiveQuestion[];
+  emails: readonly SavedEmail[];
+  canSend: boolean;
+  ownerId: string;
   deals: readonly Deal[];
   notes: readonly NoteRow[];
   people: Names;
   questions: Names;
 };
 
+const emailTitles: Record<EmailState, string> = {
+  sending: 'Email on its way',
+  sent: 'Email sent',
+  failed: 'Email not sent',
+  unclear: 'Email, not sure if sent,',
+};
+
 export function customerPage(history: CustomerHistory): CustomerPage {
-  const { row, past, live, deals, notes, people, questions } = history;
-  const lastWeek = past.filter(({ weeksAgo }) => weeksAgo === 1);
+  const { row, past, lastWeek, live, emails, canSend, ownerId } = history;
+  const { deals, notes, people, questions } = history;
   const oldestFirst = live.toReversed();
+  const emailed = new Set(
+    emails.filter(({ state }) => state !== 'failed').map(({ questionId }) => questionId),
+  );
+  const notSent = canSend ? oldestFirst.filter(({ id }) => !emailed.has(id)) : [];
   return {
-    ...customerSummary(row, lastWeek, live),
+    ...customerSummary(row, lastWeek, live, ownerId),
     agreed: [
       ...row.agreed,
       ...oldestFirst.flatMap((asked) => agreedPoint(asked, questions)),
       ...deals.toReversed().flatMap(wonPoint),
     ],
-    open: [...oldestFirst.flatMap(openPoint), ...row.open],
+    open: [
+      ...oldestFirst.flatMap((asked) => openPoint(asked, ownerId, !notSent.includes(asked))),
+      ...row.open,
+    ],
+    emails: emails.map(emailView),
+    notSent: notSent.flatMap(({ id, message }) =>
+      message ? [{ questionId: id, by: people.get(message.by) ?? '', words: message.words }] : [],
+    ),
     story: [
-      ...lastWeek.flatMap((asked) => pastStory(asked, people)),
-      ...oldestFirst.flatMap((asked) => liveStory(asked, people)),
+      ...past.filter(({ weeksAgo }) => weeksAgo === 1).flatMap((asked) => pastStory(asked, people)),
+      ...oldestFirst.flatMap((asked) => liveStory(asked, people, canSend, emailed.has(asked.id))),
+      ...emails.map(emailStory),
       ...deals.flatMap(dealStory),
       ...notes.map(({ writtenAt, writtenBy, words }) => ({
         at: writtenAt.toISOString(),
@@ -53,8 +80,9 @@ export function customerPage(history: CustomerHistory): CustomerPage {
 
 export function customerSummary(
   { since, open, archivedAt, ...row }: CustomerRow,
-  lastWeek: readonly PastRow[],
+  lastWeek: readonly Asked[],
   live: readonly LiveQuestion[],
+  ownerId: string,
 ): CustomerSummary {
   return {
     id: row.id,
@@ -72,7 +100,7 @@ export function customerSummary(
     ),
     openForOwner:
       open.filter(({ waitingFor }) => waitingFor === 'owner').length +
-      live.filter((asked) => !asked.answer && asked.reason !== 'personDecides').length,
+      live.filter(({ waitsFor }) => waitsFor.includes(ownerId)).length,
   };
 }
 
@@ -121,19 +149,17 @@ function dealStory({
   ];
 }
 
-function openPoint({
-  answer,
-  words,
-  askedAt,
-  reason,
-  message,
-}: LiveQuestion): CustomerPage['open'] {
+function openPoint(
+  { answer, words, askedAt, waitsFor, message }: LiveQuestion,
+  ownerId: string,
+  isSent: boolean,
+): CustomerPage['open'] {
   if (!answer) {
     return [
-      { text: words, waitingFor: reason === 'personDecides' ? 'team' : 'owner', since: askedAt },
+      { text: words, waitingFor: waitsFor.includes(ownerId) ? 'owner' : 'team', since: askedAt },
     ];
   }
-  return message && !answer.isYes
+  return message && isSent && !answer.isYes
     ? [{ text: message.words, waitingFor: 'customer', since: message.at }]
     : [];
 }
@@ -156,6 +182,8 @@ function pastStory(
 function liveStory(
   { askedAt, askedBy, words, answer, message }: LiveQuestion,
   people: Names,
+  canSend: boolean,
+  isEmailed: boolean,
 ): CustomerPage['story'] {
   return [
     { at: askedAt, who: people.get(askedBy) ?? '', words, isRule: false },
@@ -169,8 +197,28 @@ function liveStory(
           },
         ]
       : []),
-    ...(message
-      ? [{ at: message.at, who: 'To the customer', words: message.words, isRule: false }]
+    ...(message && !isEmailed
+      ? [
+          {
+            at: message.at,
+            who: canSend ? 'Written, not sent' : 'To the customer',
+            words: message.words,
+            isRule: false,
+          },
+        ]
       : []),
   ];
+}
+
+function emailStory({ at, by, state, subject, words }: SavedEmail): CustomerPage['story'][number] {
+  return {
+    at,
+    who: `${emailTitles[state]} by ${by}`,
+    words: `${subject}. ${words}`,
+    isRule: false,
+  };
+}
+
+function emailView({ id, to, subject, words, by, at, state, problem }: SavedEmail): Email {
+  return { id, to, subject, words, by, at, state, problem };
 }

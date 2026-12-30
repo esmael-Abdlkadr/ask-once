@@ -1,0 +1,41 @@
+.emails {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--mist);
+  font-size: 18px;
+}
+
+.waiting small {
+  display: block;
+  color: var(--wait-ink);
+  font-size: 15px;
+}
+
+.waiting button,
+.write {
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.write {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #d5d8db;
+  border-radius: 12px;
+}
+
+.write:hover {
+  background: var(--mist);
+}

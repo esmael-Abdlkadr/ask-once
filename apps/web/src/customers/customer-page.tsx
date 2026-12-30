@@ -2,6 +2,7 @@ import { waitText, type CustomerPage as Customer } from '@ask-once/contract';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { useCustomer } from '../api/customers';
 import { useWaiting } from '../api/queries';
+import { CustomerEmails } from '../emails/customer-emails';
 import { BackLink } from '../ui/back-link';
 import { Button } from '../ui/button';
 import { useDates } from '../ui/dates';
@@ -47,6 +48,7 @@ function CustomerDetails({ id }: { id: string }) {
         </div>
         <section>
           <h2>What happened</h2>
+          <CustomerEmails customer={customer} />
           <NoteForm customerId={id} />
           <Story story={customer.story} />
           {waits && (

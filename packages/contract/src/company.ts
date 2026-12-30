@@ -40,14 +40,25 @@ export const ruleSchema = z.object({
   createdAt: z.iso.datetime(),
 });
 
+export const mailboxSchema = z.object({ address: z.string(), works: z.boolean() });
+
 export const companySchema = z.object({
+  isExample: z.boolean(),
   name: z.string(),
   trade: z.string(),
   timeZone: z.string(),
   me: memberSchema,
-  members: z.array(memberSchema),
+  mailbox: mailboxSchema.nullable(),
+  members: z.array(memberSchema.extend({ hasLeft: z.boolean() })),
   topics: z.array(topicSchema),
-  customers: z.array(z.object({ id: z.uuid(), name: z.string(), isArchived: z.boolean() })),
+  customers: z.array(
+    z.object({
+      id: z.uuid(),
+      name: z.string(),
+      email: z.string().nullable(),
+      isArchived: z.boolean(),
+    }),
+  ),
   rules: z.array(ruleSchema),
 });
 
@@ -56,6 +67,16 @@ export const exampleKeySchema = z.enum(['cleaning', 'repairs', 'solar']);
 export const openCompanySchema = z.object({
   example: exampleKeySchema,
   timeZone: z.string().min(1).max(64),
+});
+
+export const companyDetailsSchema = z.object({
+  name: z.string().trim().min(1, 'Please write a name.').max(80),
+  trade: z.string().trim().max(80),
+});
+
+export const memberDetailsSchema = z.object({
+  name: z.string().trim().min(1, 'Please write a name.').max(80),
+  title: z.string().trim().max(80),
 });
 
 export const joinSchema = z.object({
@@ -79,6 +100,9 @@ export type Rule = z.infer<typeof ruleSchema>;
 export type Company = z.infer<typeof companySchema>;
 export type ExampleKey = z.infer<typeof exampleKeySchema>;
 export type OpenCompany = z.infer<typeof openCompanySchema>;
+export type Mailbox = z.infer<typeof mailboxSchema>;
+export type CompanyDetails = z.infer<typeof companyDetailsSchema>;
+export type MemberDetails = z.infer<typeof memberDetailsSchema>;
 export type Join = z.infer<typeof joinSchema>;
 export type Session = z.infer<typeof sessionSchema>;
 export type Invite = z.infer<typeof inviteSchema>;

@@ -7,16 +7,17 @@ import type {
   TurnOnRule,
 } from '@ask-once/contract';
 import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { and, asc, count, eq, isNull, max } from 'drizzle-orm';
+import { and, asc, eq, isNull, max } from 'drizzle-orm';
 import type { SignedIn } from '../access/sessions.queries.js';
 import { CLOCK, type Clock } from '../clock.js';
 import { endOfMonthAfter } from '../companies/calendar.js';
 import { DATABASE } from '../db/db.module.js';
 import type { Database } from '../db/database.js';
-import { company, customer, member, pastQuestion, rule, topic } from '../db/schema.js';
+import { company, customer, member, rule, topic } from '../db/schema.js';
 import { amountsIn } from '../reading/amounts.js';
 import { keywordsOf } from '../reading/plain-question.js';
 import { Reader } from '../reading/reader.js';
+import { lastWeekOf } from '../weeks/weeks.queries.js';
 import { ruleView } from './rules.queries.js';
 
 type TopicRow = typeof topic.$inferSelect;
@@ -36,7 +37,9 @@ export class RulesService {
       this.db
         .select({ id: member.id, name: member.name })
         .from(member)
-        .where(and(eq(member.companyId, companyId), eq(member.role, 'worker')))
+        .where(
+          and(eq(member.companyId, companyId), eq(member.role, 'worker'), isNull(member.leftAt)),
+        )
         .orderBy(asc(member.position)),
       this.timeZoneOf(companyId),
       about.kind === 'topic' ? this.topicOf(this.db, companyId, about.topicId) : null,
@@ -77,10 +80,7 @@ export class RulesService {
         .select({ version: max(rule.version) })
         .from(rule)
         .where(sameRule);
-      const [learned] = await tx
-        .select({ times: count() })
-        .from(pastQuestion)
-        .where(and(eq(pastQuestion.topicId, topicId), eq(pastQuestion.weeksAgo, 1)));
+      const lastWeek = await lastWeekOf(tx, me.companyId, now);
       const [saved] = await tx
         .insert(rule)
         .values({
@@ -92,7 +92,7 @@ export class RulesService {
           answer,
           deciders,
           spoken,
-          learnedFrom: learned?.times ?? 0,
+          learnedFrom: lastWeek.filter((asked) => asked.topicId === topicId).length,
           setBy: me.id,
           validUntil: new Date(request.validUntil),
           createdAt: now,
@@ -175,7 +175,7 @@ export class RulesService {
     const team = await tx
       .select({ id: member.id })
       .from(member)
-      .where(eq(member.companyId, companyId));
+      .where(and(eq(member.companyId, companyId), isNull(member.leftAt)));
     if (!deciders.memberIds.every((id) => team.some((person) => person.id === id))) {
       throw new BadRequestException('This person is not in the team.');
     }

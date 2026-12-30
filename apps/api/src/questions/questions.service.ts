@@ -15,7 +15,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { and, asc, eq, isNull } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, type SQL } from 'drizzle-orm';
 import type { SignedIn } from '../access/sessions.queries.js';
 import { CLOCK, type Clock } from '../clock.js';
 import { DATABASE } from '../db/db.module.js';
@@ -195,16 +195,21 @@ export class QuestionsService {
     switch (outcome.kind) {
       case 'answered':
         return [];
-      case 'asksPerson':
-        return [...outcome.memberIds];
-      case 'asksOwner': {
-        const owners = await tx
-          .select({ id: member.id })
-          .from(member)
-          .where(and(eq(member.companyId, companyId), eq(member.role, 'owner')));
-        return owners.map(({ id }) => id);
+      case 'asksPerson': {
+        const people = await this.team(tx, companyId, inArray(member.id, [...outcome.memberIds]));
+        return people.length > 0 ? people : this.team(tx, companyId, eq(member.role, 'owner'));
       }
+      case 'asksOwner':
+        return this.team(tx, companyId, eq(member.role, 'owner'));
     }
+  }
+
+  private async team(tx: Database, companyId: string, filter: SQL): Promise<string[]> {
+    const people = await tx
+      .select({ id: member.id })
+      .from(member)
+      .where(and(eq(member.companyId, companyId), isNull(member.leftAt), filter));
+    return people.map(({ id }) => id);
   }
 }
 

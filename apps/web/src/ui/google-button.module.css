@@ -1,0 +1,22 @@
+.google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 1px solid #d5d8db;
+  border-radius: var(--round);
+  background: var(--paper);
+  font-size: 17px;
+  font-weight: 550;
+  transition: background 0.15s;
+}
+
+.google:hover:not(:disabled) {
+  background: var(--mist);
+}
+
+.google:disabled {
+  opacity: 0.5;
+}

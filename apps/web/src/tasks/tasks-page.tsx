@@ -45,7 +45,9 @@ export function TasksPage() {
             value={person}
             choices={[
               { value: everyone, name: 'Everybody' },
-              ...members.map(({ id, name }) => ({ value: id, name: id === me.id ? 'You' : name })),
+              ...members
+                .filter(({ hasLeft }) => !hasLeft)
+                .map(({ id, name }) => ({ value: id, name: id === me.id ? 'You' : name })),
             ]}
             onChoose={setPerson}
           />

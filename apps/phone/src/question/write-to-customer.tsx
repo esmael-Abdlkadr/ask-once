@@ -6,9 +6,14 @@ import { Button } from '../ui/button';
 import { MessageBox } from '../ui/message-box';
 import { Words } from '../ui/words';
 
-type WriteToCustomerProps = { question: LiveQuestion; answer: GivenAnswer; customer: string };
+type WriteToCustomerProps = {
+  isExample: boolean;
+  question: LiveQuestion;
+  answer: GivenAnswer;
+  customer: string;
+};
 
-export function WriteToCustomer({ question, answer, customer }: WriteToCustomerProps) {
+export function WriteToCustomer({ isExample, question, answer, customer }: WriteToCustomerProps) {
   const write = useWriteMessage(question.id);
   const [words, setWords] = useState<string | null>(null);
 
@@ -42,7 +47,9 @@ export function WriteToCustomer({ question, answer, customer }: WriteToCustomerP
         Save the message
       </Button>
       <Words look="small" style={styles.center}>
-        Example company. Nothing leaves this app.
+        {isExample
+          ? 'Example company. Nothing leaves this app.'
+          : 'The message is saved. The owner looks at it and sends it.'}
       </Words>
     </View>
   );

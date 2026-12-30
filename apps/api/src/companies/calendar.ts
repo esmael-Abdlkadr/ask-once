@@ -8,6 +8,13 @@ export function lastFullWeek(now: Date, timeZone: string): Temporal.PlainDate {
   return today.dayOfWeek >= 6 ? thisMonday : thisMonday.subtract({ weeks: 1 });
 }
 
+export function weekBefore(now: Date, weeks: number, timeZone: string): Temporal.PlainDate {
+  const today = Temporal.Instant.fromEpochMilliseconds(now.getTime())
+    .toZonedDateTimeISO(timeZone)
+    .toPlainDate();
+  return today.subtract({ days: today.dayOfWeek - 1 }).subtract({ weeks });
+}
+
 export function momentIn(monday: Temporal.PlainDate, moment: string, timeZone: string): Date {
   const [weekday = '', clock = ''] = moment.split(' ');
   const date = monday.add({ days: weekdays.indexOf(weekday) });

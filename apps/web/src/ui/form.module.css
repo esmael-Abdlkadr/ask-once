@@ -28,6 +28,17 @@
   transition: background-color 0.15s;
 }
 
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: var(--mist);
+  font-size: 17px;
+  outline: none;
+  resize: vertical;
+}
+
 .field input {
   min-width: 0;
   appearance: none;
@@ -44,6 +55,7 @@
 }
 
 .field input:focus,
+.field textarea:focus,
 .field select:focus {
   border-color: var(--ink);
   background-color: var(--paper);
@@ -66,6 +78,12 @@
   margin-top: 8px;
 }
 
+.form > p {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.form .problem,
 .problem {
   color: var(--wait-ink);
 }

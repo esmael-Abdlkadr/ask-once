@@ -75,6 +75,7 @@ function liveQuestion(row: Row): LiveQuestion {
     answer: row.answer && givenAnswer(row, row.answer),
     message: row.message && {
       words: row.message.words,
+      by: row.message.writtenBy,
       at: row.message.writtenAt.toISOString(),
     },
   };

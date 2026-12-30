@@ -10,6 +10,13 @@ import { CustomersService } from './customers/customers.service.js';
 import { DbModule } from './db/db.module.js';
 import { DealsController } from './deals/deals.controller.js';
 import { DealsService } from './deals/deals.service.js';
+import { EmailsController } from './emails/emails.controller.js';
+import { EmailsService } from './emails/emails.service.js';
+import { MailboxService } from './emails/mailbox.service.js';
+import { AccountsService } from './google/accounts.service.js';
+import { GoogleController } from './google/google.controller.js';
+import { GoogleService } from './google/google.service.js';
+import { GOOGLE_SETUP, googleSetup } from './google/google-setup.js';
 import { QuestionsController } from './questions/questions.controller.js';
 import { QuestionsService } from './questions/questions.service.js';
 import { Gemini, LANGUAGE_MODEL } from './reading/language-model.js';
@@ -19,6 +26,8 @@ import { RulesService } from './rules/rules.service.js';
 import { readSettings } from './settings.js';
 import { TasksController } from './tasks/tasks.controller.js';
 import { TasksService } from './tasks/tasks.service.js';
+import { TeamController } from './team/team.controller.js';
+import { TeamService } from './team/team.service.js';
 import { WeeksController } from './weeks/weeks.controller.js';
 
 @Module({
@@ -27,20 +36,29 @@ import { WeeksController } from './weeks/weeks.controller.js';
     CompaniesController,
     CustomersController,
     DealsController,
+    EmailsController,
+    GoogleController,
     QuestionsController,
     RulesController,
     SessionsController,
     TasksController,
+    TeamController,
     WeeksController,
   ],
   providers: [
+    AccountsService,
     CompaniesService,
     CustomersService,
     DealsService,
+    EmailsService,
+    GoogleService,
+    MailboxService,
     QuestionsService,
     Reader,
     RulesService,
     TasksService,
+    TeamService,
+    { provide: GOOGLE_SETUP, useFactory: () => googleSetup(readSettings()) },
     {
       provide: LANGUAGE_MODEL,
       useFactory: () => {

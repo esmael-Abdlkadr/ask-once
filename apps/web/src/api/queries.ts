@@ -2,22 +2,27 @@ import {
   companySchema,
   inviteSchema,
   liveQuestionSchema,
+  notReached,
   ruleDraftSchema,
   ruleSchema,
   sessionSchema,
   weeksSchema,
   type Answer,
+  type Email,
   type ExampleKey,
   type ReadRule,
   type TurnOnRule,
+  type WriteEmail,
 } from '@ask-once/contract';
 import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { z } from 'zod';
-import { request } from './request';
+import { sendEmail } from './emails';
+import { refusalIn, request } from './request';
 import { forgetToken, savedToken, saveToken } from './session';
 
 const firstExample: ExampleKey = 'cleaning';
 const waitingEveryMs = 3_000;
+const invitesEveryMs = 5_000;
 
 async function openExample(example: ExampleKey): Promise<void> {
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -59,11 +64,12 @@ export function useWaiting() {
   return useSuspenseQuery(waitingQuery).data;
 }
 
-export function useInvites() {
+export function useInvites(isExample: boolean) {
   return useSuspenseQuery({
     queryKey: ['invites'],
     queryFn: () => request(z.array(inviteSchema), 'GET', '/invites'),
-    staleTime: Infinity,
+    staleTime: isExample ? Infinity : 0,
+    refetchInterval: isExample ? false : invitesEveryMs,
   }).data;
 }
 
@@ -97,13 +103,20 @@ export function useTurnOffRule() {
   });
 }
 
+type AnswerAndSend = Answer & { id: string; email: WriteEmail | null };
+
 export function useAnswer() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...answer }: Answer & { id: string }) =>
-      request(liveQuestionSchema, 'POST', `/questions/${id}/answer`, answer),
+    mutationFn: async ({ id, email, ...answer }: AnswerAndSend): Promise<Email | null> => {
+      await request(liveQuestionSchema, 'POST', `/questions/${id}/answer`, answer);
+      return (
+        email && sendEmail(email).catch((error: unknown) => notReached(email, refusalIn(error)))
+      );
+    },
     onSettled: () =>
       Promise.all([
+        client.invalidateQueries(companyQuery),
         client.invalidateQueries(waitingQuery),
         client.invalidateQueries({ queryKey: ['customers'] }),
         client.invalidateQueries({ queryKey: ['deals'] }),

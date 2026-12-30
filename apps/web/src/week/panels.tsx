@@ -34,8 +34,9 @@ export function RepeatedPanel({
   return (
     <aside className={styles.panel}>
       <h2>
-        You answered the same {repeated.length === 1 ? 'question' : `${repeated.length} questions`}{' '}
-        {total} times.
+        {repeated.length === 0
+          ? 'No question came twice.'
+          : `You answered the same ${repeated.length === 1 ? 'question' : `${repeated.length} questions`} ${total} times.`}
       </h2>
       <ul className={styles.topics}>
         {repeated.map(({ topicId: id }) => (

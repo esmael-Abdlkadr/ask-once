@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
+import { CLOCK, type Clock } from '../clock.js';
 import { DATABASE } from '../db/db.module.js';
 import type { Database } from '../db/database.js';
 import { memberOfToken, type SignedIn } from './sessions.queries.js';
@@ -30,11 +31,16 @@ export const Me = createParamDecorator((_, context): SignedIn => {
   return signedIn;
 });
 
+function tokenIn({ headers }: Request): string | undefined {
+  return /^Bearer (\S+)$/.exec(headers.authorization ?? '')?.[1];
+}
+
 @Injectable()
 export class AccessGuard implements CanActivate {
   constructor(
     @Inject(Reflector) private readonly reflector: Reflector,
     @Inject(DATABASE) private readonly db: Database,
+    @Inject(CLOCK) private readonly clock: Clock,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -46,8 +52,8 @@ export class AccessGuard implements CanActivate {
       return true;
     }
     const request = context.switchToHttp().getRequest<SignedRequest>();
-    const [, token] = /^Bearer (\S+)$/.exec(request.headers.authorization ?? '') ?? [];
-    const signedIn = token ? await memberOfToken(this.db, token) : undefined;
+    const token = tokenIn(request);
+    const signedIn = token ? await memberOfToken(this.db, token, this.clock()) : undefined;
     if (!signedIn) {
       throw new UnauthorizedException('Please open the company again.');
     }

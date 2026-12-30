@@ -49,7 +49,7 @@ export const liveQuestionSchema = z.object({
     .object({ id: z.uuid(), title: z.string(), amount: z.int(), price: z.number().nullable() })
     .nullable(),
   answer: givenAnswerSchema.nullable(),
-  message: z.object({ words: z.string(), at: z.iso.datetime() }).nullable(),
+  message: z.object({ words: z.string(), by: z.uuid(), at: z.iso.datetime() }).nullable(),
 });
 
 export const askResultSchema = z.discriminatedUnion('kind', [

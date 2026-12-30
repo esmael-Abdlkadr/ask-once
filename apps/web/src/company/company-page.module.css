@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  gap: 40px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 460px);
+  gap: 96px;
+}
+
+.columns h2 {
+  margin-bottom: 18px;
+  font-size: 28px;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+}
+
+.columns [role='status'] {
+  color: var(--good-ink);
+}
+
+@media (width < 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}

@@ -113,11 +113,13 @@ export function DealForm({ deal: opened, onClose }: { deal: OpenDeal; onClose: (
             defaultValue={deal?.amount}
           />
           <SelectField label="Who" name="assignedTo" defaultValue={deal?.assignedTo ?? me.id}>
-            {members.map(({ id, name }) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
+            {members
+              .filter(({ id, hasLeft }) => !hasLeft || id === deal?.assignedTo)
+              .map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
           </SelectField>
         </FieldPair>
         <Choices
