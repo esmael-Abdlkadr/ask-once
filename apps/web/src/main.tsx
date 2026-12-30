@@ -1,6 +1,7 @@
 import './app/zod-without-eval';
 import '@fontsource-variable/geist';
 import './app/base.css';
+import './app/phone.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/app';

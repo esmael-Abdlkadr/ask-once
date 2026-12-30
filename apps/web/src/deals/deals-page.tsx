@@ -1,8 +1,9 @@
-import { moneyText, type Deal } from '@ask-once/contract';
+import { moneyText, stageText, type Deal, type Stage } from '@ask-once/contract';
 import { useState } from 'react';
 import { useDeals, useMoveDeal } from '../api/deals';
 import { useCompany } from '../api/queries';
-import { Button } from '../ui/button';
+import { AddButton } from '../ui/add-button';
+import { Choices } from '../ui/choices';
 import { FormProblem } from '../ui/form';
 import { PageTitle } from '../ui/page-title';
 import { useNow } from '../ui/use-now';
@@ -19,6 +20,7 @@ export function DealsPage() {
   const now = useNow();
   const [open, setOpen] = useState<OpenDeal | null>(null);
   const [lost, setLost] = useState<Deal | null>(null);
+  const [shown, setShown] = useState<Stage>('new');
   const [movingId, setMovingId] = useState<string | null>(null);
   const columns = stages.map((stage) => ({
     stage,
@@ -30,13 +32,25 @@ export function DealsPage() {
     <div className={styles.page}>
       <div className={styles.top}>
         <PageTitle title="Deals">{summary(deals, now)}</PageTitle>
-        <Button
+        <AddButton
           onClick={() => {
             setOpen({ customerId: null });
           }}
         >
           Add a deal
-        </Button>
+        </AddButton>
+      </div>
+      <div className={styles.stages}>
+        <Choices
+          label="Stage"
+          value={shown}
+          choices={columns.map(({ stage, deals: inStage }) => ({
+            value: stage,
+            name: stageText(stage),
+            count: inStage.length,
+          }))}
+          onChoose={setShown}
+        />
       </div>
       <FormProblem error={move.error} />
       <div className={styles.board}>
@@ -44,6 +58,7 @@ export function DealsPage() {
           <StageColumn
             key={column.stage}
             {...column}
+            isShown={column.stage === shown}
             company={company}
             mostMoney={mostMoney}
             now={now}

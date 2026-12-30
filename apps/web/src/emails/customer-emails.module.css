@@ -39,3 +39,23 @@
 .write:hover {
   background: var(--mist);
 }
+
+@media (width < 760px) {
+  .waiting {
+    display: grid;
+    gap: 14px;
+    font-size: 17px;
+  }
+
+  .waiting button,
+  .write {
+    width: 100%;
+    min-height: 50px;
+    border-radius: var(--round);
+  }
+
+  .waiting button {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}

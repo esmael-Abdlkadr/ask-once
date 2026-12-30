@@ -35,3 +35,20 @@
   display: grid;
   gap: 10px;
 }
+
+@media (width < 760px) {
+  .column {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .column[data-shown='false'],
+  .column h2 {
+    display: none;
+  }
+
+  .column header p {
+    font-size: 17px;
+  }
+}

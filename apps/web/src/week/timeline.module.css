@@ -150,7 +150,7 @@
   }
 }
 
-@media (width < 700px) {
+@media (width < 760px) {
   .timeline {
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 12px;
@@ -161,12 +161,23 @@
   }
 
   .names a {
-    gap: 8px;
+    min-height: 44px;
     font-size: 15px;
   }
 
+  .names a span {
+    display: none;
+  }
+
+  .names,
+  .waits {
+    padding-top: 30px;
+  }
+
   .days {
-    font-size: 13px;
+    height: 30px;
+    color: var(--soft);
+    font-size: 12.5px;
   }
 
   .bubble {

@@ -44,3 +44,22 @@
   background: var(--good);
   color: var(--paper);
 }
+
+@media (width < 760px) {
+  .steps {
+    gap: 18px;
+    margin-top: 0;
+  }
+
+  .steps li a {
+    gap: 14px;
+    min-height: 62px;
+    padding: 0;
+    border-radius: 0;
+    font-size: 18px;
+  }
+
+  .steps li + li a {
+    border-top: 1px solid var(--line);
+  }
+}

@@ -76,6 +76,10 @@ Old example companies are removed. The database itself refuses to delete a priva
 
 A private company has no invented numbers. "Last week" shows the questions that the owner really answered. Before that, the page shows the first steps.
 
+## A phone is not a small computer
+
+Below 760 pixels the app has its own layout: the pages are in a menu at the bottom, forms and menus come up from the bottom, one round button adds something, deals show one stage at a time, and the team gets links to send instead of codes to scan. `tests/e2e/phone-size.spec.ts` checks it, down to 360 pixels.
+
 ## Example companies
 
 Every visitor without a sign-in gets a fresh copy with dates moved to last week. Copies do not see each other. A copy is removed after 30 days, and only the newest 1,000 stay, so the free database never fills up.

@@ -17,6 +17,7 @@
   background: none;
   font-size: 18px;
   outline: none;
+  text-overflow: ellipsis;
 }
 
 .note input::placeholder {

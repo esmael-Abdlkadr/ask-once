@@ -30,3 +30,32 @@
   font-variant-numeric: tabular-nums;
   font-weight: 400;
 }
+
+@media (width < 760px) {
+  .choices {
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin: 0 -20px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .choices button {
+    flex: none;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .choices button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .choices button[aria-pressed='true'] span {
+    color: rgb(255 255 255 / 70%);
+  }
+}

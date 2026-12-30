@@ -1,0 +1,64 @@
+:root {
+  --tabs: calc(62px + env(safe-area-inset-bottom));
+}
+
+@media (width < 760px) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html:has(dialog[open], [popover]:popover-open) {
+    overflow: hidden;
+  }
+
+  [popover]:popover-open {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 12px calc(16px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 26px 26px 0 0;
+    background: var(--paper);
+    box-shadow: none;
+    color: var(--ink);
+  }
+
+  [popover]::before {
+    display: block;
+    width: 38px;
+    height: 5px;
+    margin: 10px auto 14px;
+    border-radius: 3px;
+    background: #d9dadd;
+    content: '';
+  }
+
+  [popover]::backdrop {
+    background: rgb(10 10 10 / 32%);
+  }
+}
+
+@media (width < 760px) and (prefers-reduced-motion: no-preference) {
+  [popover]:popover-open {
+    animation: rise 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [popover]::backdrop {
+    animation: dim 0.2s ease-out;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}

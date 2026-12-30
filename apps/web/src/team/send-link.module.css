@@ -1,0 +1,21 @@
+.send {
+  display: none;
+}
+
+@media (width < 760px) {
+  .send {
+    display: grid;
+    place-items: center;
+    min-height: 42px;
+    padding: 0 16px;
+    border-radius: 21px;
+    background: var(--mist);
+    font-size: 15px;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+
+  .send:active {
+    background: var(--line);
+  }
+}

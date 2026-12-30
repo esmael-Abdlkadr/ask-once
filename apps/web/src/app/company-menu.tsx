@@ -25,8 +25,8 @@ export function CompanyMenu({ current, isExample }: CompanyMenuProps) {
   return (
     <div className={styles.company}>
       <button type="button" popoverTarget="companies" className={styles.current}>
-        {isExample && <span>Example company: </span>}
-        {current}
+        {isExample && <span className={styles.example}>Example company: </span>}
+        <span className={styles.name}>{current}</span>
         <ChevronDown size={16} aria-hidden="true" />
       </button>
       <div ref={menu} id="companies" popover="auto" className={styles.menu}>

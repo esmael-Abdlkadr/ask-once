@@ -70,3 +70,39 @@
   color: var(--faint);
   text-decoration: line-through;
 }
+
+@media (width < 760px) {
+  .list li {
+    gap: 14px;
+    padding: 13px 0;
+  }
+
+  .list li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .check {
+    position: relative;
+  }
+
+  .check::after {
+    position: absolute;
+    content: '';
+    inset: -10px;
+  }
+
+  .text {
+    flex: 1;
+  }
+
+  .text button {
+    margin: -8px 0 -2px;
+    padding: 8px 0 2px;
+    font-size: 17px;
+  }
+
+  .text a {
+    margin: -8px 0;
+    padding: 8px 0;
+  }
+}

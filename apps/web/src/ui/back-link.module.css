@@ -8,3 +8,11 @@
 .back:hover {
   color: var(--ink);
 }
+
+@media (width < 760px) {
+  .back {
+    justify-self: start;
+    min-height: 44px;
+    margin: -8px 0;
+  }
+}

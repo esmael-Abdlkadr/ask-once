@@ -25,3 +25,22 @@
     order: 0;
   }
 }
+
+@media (width < 760px) {
+  .page {
+    gap: 16px;
+  }
+
+  .stage {
+    gap: 16px;
+  }
+
+  .player {
+    position: sticky;
+    z-index: 3;
+    bottom: var(--tabs);
+    margin: 0 -20px;
+    padding: 10px 20px;
+    background: var(--paper);
+  }
+}

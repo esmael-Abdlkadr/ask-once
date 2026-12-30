@@ -2,8 +2,10 @@ import { groupOf, type DueGroup } from '@ask-once/contract';
 import { useState } from 'react';
 import { useCompany } from '../api/queries';
 import { useTasks } from '../api/tasks';
+import { AddButton } from '../ui/add-button';
 import { Button } from '../ui/button';
 import { Choices } from '../ui/choices';
+import { Dialog } from '../ui/dialog';
 import { PageTitle } from '../ui/page-title';
 import { useNow } from '../ui/use-now';
 import { TaskForm } from './task-form';
@@ -25,6 +27,10 @@ export function TasksPage() {
   const now = useNow();
   const [person, setPerson] = useState(everyone);
   const [saved, setSaved] = useState(0);
+  const [isAdding, setIsAdding] = useState(false);
+  const stopAdding = () => {
+    setIsAdding(false);
+  };
   const shown = tasks.filter(({ assignedTo }) => person === everyone || assignedTo === person);
   const grouped = groups.map((group) => ({
     ...group,
@@ -72,6 +78,19 @@ export function TasksPage() {
           <BrowserReminders />
         </section>
       </div>
+      <AddButton
+        onlyOnPhone
+        onClick={() => {
+          setIsAdding(true);
+        }}
+      >
+        Add a task
+      </AddButton>
+      {isAdding && (
+        <Dialog title="Add a task" onClose={stopAdding}>
+          <TaskForm onSaved={stopAdding} />
+        </Dialog>
+      )}
     </div>
   );
 }

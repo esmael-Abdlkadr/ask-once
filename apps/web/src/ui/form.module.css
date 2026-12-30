@@ -61,6 +61,10 @@
   background-color: var(--paper);
 }
 
+.field input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
 .field input::placeholder {
   color: var(--faint);
 }
@@ -88,8 +92,22 @@
   color: var(--wait-ink);
 }
 
-@media (width < 520px) {
-  .pair {
+@media (width < 760px) {
+  .form {
+    gap: 14px;
+  }
+
+  .pair:has([type='datetime-local']) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .end {
+    display: grid;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .end > span {
+    text-align: center;
   }
 }

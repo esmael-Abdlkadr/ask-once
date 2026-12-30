@@ -99,3 +99,93 @@
     display: none;
   }
 }
+
+@media (width < 760px) {
+  .page {
+    gap: 16px;
+  }
+
+  .top,
+  .filter {
+    display: contents;
+  }
+
+  .actions {
+    order: 1;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .filter > div {
+    order: -1;
+  }
+
+  .filter input {
+    order: -1;
+    width: 100%;
+    font-size: 17px;
+  }
+
+  .top > div:first-child {
+    order: -2;
+  }
+
+  .list a {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 0 14px;
+    min-height: 72px;
+    margin: 0;
+    padding: 10px 0;
+    border-radius: 0;
+  }
+
+  .list li + li a {
+    border-top: 1px solid var(--line);
+  }
+
+  .list a:hover {
+    background: none;
+  }
+
+  .list a:active {
+    opacity: 0.6;
+  }
+
+  .list a > span:first-child {
+    grid-row: 1 / 3;
+    width: 44px;
+    height: 44px;
+  }
+
+  .name {
+    grid-row: 1 / 3;
+    font-size: 15px;
+  }
+
+  .name strong {
+    font-size: 17px;
+  }
+
+  .waited,
+  .open {
+    display: block;
+    grid-column: 3;
+    font-size: 14px;
+    text-align: right;
+  }
+
+  .waited {
+    align-self: end;
+    color: var(--soft);
+    line-height: 1.7;
+  }
+
+  .open {
+    align-self: start;
+  }
+
+  .waited:empty,
+  .open:empty {
+    display: none;
+  }
+}

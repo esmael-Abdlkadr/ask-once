@@ -26,3 +26,18 @@
     gap: 44px;
   }
 }
+
+@media (width < 760px) {
+  .page {
+    gap: 24px;
+  }
+
+  .columns {
+    gap: 38px;
+  }
+
+  .columns h2 {
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+}

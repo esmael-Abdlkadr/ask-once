@@ -2,6 +2,7 @@ import { waitText, type CustomerSummary } from '@ask-once/contract';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useCustomers } from '../api/customers';
+import { AddButton } from '../ui/add-button';
 import { Button } from '../ui/button';
 import { Choices } from '../ui/choices';
 import { Initial } from '../ui/initial';
@@ -59,13 +60,13 @@ export function CustomersPage() {
           >
             Bring in a file
           </Button>
-          <Button
+          <AddButton
             onClick={() => {
               setOpen('form');
             }}
           >
             Add a customer
-          </Button>
+          </AddButton>
         </div>
       </div>
       <div className={styles.filter}>

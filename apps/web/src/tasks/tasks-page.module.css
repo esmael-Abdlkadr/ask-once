@@ -54,3 +54,25 @@
     gap: 44px;
   }
 }
+
+@media (width < 760px) {
+  .page {
+    gap: 16px;
+  }
+
+  .left {
+    gap: 24px;
+  }
+
+  .left > div:first-child {
+    margin-left: -20px;
+  }
+
+  .columns h2 {
+    font-size: 22px;
+  }
+
+  .add {
+    display: none;
+  }
+}

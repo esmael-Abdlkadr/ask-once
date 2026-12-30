@@ -114,3 +114,48 @@
     gap: 12px;
   }
 }
+
+@media (width < 760px) {
+  .columns {
+    gap: 26px;
+  }
+
+  .past {
+    display: contents;
+  }
+
+  .past > a,
+  .past > div {
+    order: -1;
+  }
+
+  .past > a {
+    margin-bottom: -14px;
+  }
+
+  .asked {
+    order: 1;
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .row {
+    padding: 14px 0;
+  }
+
+  .row + .row {
+    border-top: 1px solid var(--line);
+  }
+
+  .words strong {
+    font-size: 17px;
+  }
+
+  .wait {
+    font-size: 16px;
+  }
+
+  .said {
+    font-size: 23px;
+  }
+}

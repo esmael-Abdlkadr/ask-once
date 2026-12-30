@@ -1,4 +1,5 @@
 import type { CustomerPage } from '@ask-once/contract';
+import { Mail, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { useArchiveCustomer } from '../api/customers';
 import { Button } from '../ui/button';
@@ -24,8 +25,18 @@ export function CustomerContact({ customer }: { customer: CustomerPage }) {
           {kind === 'lead' ? `Lead since ${day(since)}.` : `Customer since ${month(since)}.`}
         </PageTitle>
         <p className={styles.contact}>
-          {phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>}
-          {email && <a href={`mailto:${email}`}>{email}</a>}
+          {phone && (
+            <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>
+              <Phone size={18} aria-hidden="true" />
+              {phone}
+            </a>
+          )}
+          {email && (
+            <a href={`mailto:${email}`}>
+              <Mail size={18} aria-hidden="true" />
+              {email}
+            </a>
+          )}
           {address && <span>{address}</span>}
           {!phone && !email && !address && <span>No phone or email yet</span>}
         </p>

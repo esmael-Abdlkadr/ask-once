@@ -19,3 +19,25 @@
   padding: 0 8px 12px;
   overflow-x: auto;
 }
+
+.stages {
+  display: none;
+}
+
+@media (width < 760px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .stages {
+    display: block;
+  }
+
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}

@@ -104,3 +104,18 @@
 .test li span[data-to='asksOwner'] {
   color: var(--wait-ink);
 }
+
+@media (width < 760px) {
+  .panel {
+    gap: 14px;
+    padding-top: 18px;
+  }
+
+  .panel h2 {
+    font-size: 23px;
+  }
+
+  .panel p {
+    font-size: 17px;
+  }
+}

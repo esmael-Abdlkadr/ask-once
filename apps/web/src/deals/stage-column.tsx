@@ -8,6 +8,7 @@ import { stageColors, totalOf } from './stages';
 type StageColumnProps = {
   company: Company;
   stage: Stage;
+  isShown: boolean;
   deals: readonly Deal[];
   mostMoney: number;
   now: number;
@@ -20,6 +21,7 @@ type StageColumnProps = {
 export function StageColumn({
   company,
   stage,
+  isShown,
   deals,
   mostMoney,
   now,
@@ -34,6 +36,7 @@ export function StageColumn({
   return (
     <section
       className={styles.column}
+      data-shown={isShown}
       data-over={isOver && movingId !== null}
       aria-label={stageText(stage)}
       onDragOver={(event) => {

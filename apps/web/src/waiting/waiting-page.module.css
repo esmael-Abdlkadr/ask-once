@@ -131,3 +131,29 @@
 .delivery[data-state='sent'] {
   color: var(--good-ink);
 }
+
+@media (width < 760px) {
+  .page,
+  .decision {
+    gap: 14px;
+  }
+
+  .quiet {
+    margin-top: 9vh;
+  }
+
+  .decision h1 {
+    font-size: 29px;
+  }
+
+  .decision p,
+  .decision fieldset label,
+  .message textarea {
+    font-size: 17px;
+  }
+
+  .decision fieldset label {
+    min-height: 52px;
+    padding: 0 16px;
+  }
+}

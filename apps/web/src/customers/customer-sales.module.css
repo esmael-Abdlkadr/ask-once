@@ -41,3 +41,20 @@
   color: var(--soft);
   font-size: 19px;
 }
+
+@media (width < 760px) {
+  .deals button {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 14px;
+    font-size: 17px;
+  }
+
+  .stage {
+    grid-row: 2;
+    font-size: 15px;
+  }
+
+  .nothing {
+    font-size: 17px;
+  }
+}

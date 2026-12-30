@@ -64,18 +64,21 @@
   background: var(--ink);
 }
 
-@media (width < 700px) {
+@media (width < 760px) {
   .bar {
-    flex-wrap: wrap;
-    gap: 10px 16px;
+    gap: 14px;
   }
 
-  .bar input {
-    order: 4;
-    flex-basis: 100%;
+  .play {
+    width: 54px;
+    height: 54px;
+  }
+
+  .label {
+    display: none;
   }
 
   .time {
-    margin-left: auto;
+    font-size: 14px;
   }
 }

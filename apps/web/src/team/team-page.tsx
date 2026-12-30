@@ -4,12 +4,15 @@ import { toString as drawCode } from 'qrcode';
 import { useState } from 'react';
 import { useRemoveMember } from '../api/own-company';
 import { useCompany, useInvites } from '../api/queries';
+import { AddButton } from '../ui/add-button';
 import { Button } from '../ui/button';
 import { Dialog } from '../ui/dialog';
 import { FormEnd, FormProblem } from '../ui/form';
+import { Initial } from '../ui/initial';
 import { PageTitle } from '../ui/page-title';
 import { joinLink, phonePage } from './join-link';
 import { MemberForm } from './member-form';
+import { SendLink } from './send-link';
 import styles from './team-page.module.css';
 
 type Person = Company['members'][number];
@@ -23,41 +26,44 @@ export function TeamPage() {
     <div className={styles.page}>
       <div className={styles.head}>
         <PageTitle title="Team">
-          {phonePage
-            ? 'Everybody has their own code. Scan it with a phone, or click it.'
-            : 'Everybody has their own code. Scan it with the phone camera, or type the letters in the app.'}
-          {!isExample && ' A code works once, then a new one is here.'}
+          <span className={styles.byCode}>
+            {phonePage
+              ? 'Everybody has their own code. Scan it with a phone, or click it.'
+              : 'Everybody has their own code. Scan it with the phone camera, or type the letters in the app.'}
+            {!isExample && ' A code works once, then a new one is here.'}
+          </span>
+          <span className={styles.byLink}>
+            Send everybody their own link. It opens Ask Once on their phone.
+            {!isExample && ' A link works once, then a new one is here.'}
+          </span>
         </PageTitle>
         {!isExample && (
-          <Button
+          <AddButton
             onClick={() => {
               setIsAdding(true);
             }}
           >
             Add a person
-          </Button>
+          </AddButton>
         )}
       </div>
       <ul className={styles.list}>
         {members
           .filter(({ hasLeft }) => !hasLeft)
           .map((person) => (
-            <li key={person.id}>
-              <JoinCode code={invites.find(({ memberId }) => memberId === person.id)?.code ?? ''} />
-              <strong>{person.name}</strong>
-              <span>{person.title}</span>
-              {!isExample && person.id !== me.id && (
-                <Button
-                  look="quiet"
-                  aria-label={`Remove ${person.name}`}
-                  onClick={() => {
-                    setLeaving(person);
-                  }}
-                >
-                  Remove
-                </Button>
-              )}
-            </li>
+            <PersonRow
+              key={person.id}
+              person={person}
+              code={invites.find(({ memberId }) => memberId === person.id)?.code ?? ''}
+              isMe={person.id === me.id}
+              onRemove={
+                isExample || person.id === me.id
+                  ? null
+                  : () => {
+                      setLeaving(person);
+                    }
+              }
+            />
           ))}
       </ul>
       {isAdding && (
@@ -76,6 +82,30 @@ export function TeamPage() {
         />
       )}
     </div>
+  );
+}
+
+type PersonRowProps = {
+  person: Person;
+  code: string;
+  isMe: boolean;
+  onRemove: (() => void) | null;
+};
+
+function PersonRow({ person: { name, title }, code, isMe, onRemove }: PersonRowProps) {
+  return (
+    <li>
+      <Initial name={name} />
+      <JoinCode code={code} />
+      <strong>{name}</strong>
+      <span>{title}</span>
+      <SendLink name={name} code={code} isMe={isMe} />
+      {onRemove && (
+        <Button look="quiet" aria-label={`Remove ${name}`} onClick={onRemove}>
+          Remove
+        </Button>
+      )}
+    </li>
   );
 }
 

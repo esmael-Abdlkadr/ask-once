@@ -61,7 +61,52 @@
 }
 
 @media (width < 1180px) {
-  .current span {
+  .example {
     display: none;
+  }
+}
+
+@media (width < 760px) {
+  .company {
+    min-width: 0;
+  }
+
+  .current {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-width: 210px;
+    min-height: 44px;
+    align-content: center;
+    column-gap: 6px;
+    color: var(--ink);
+    line-height: 1.25;
+    text-align: right;
+  }
+
+  .current svg {
+    color: var(--soft);
+  }
+
+  .example {
+    display: block;
+    grid-column: 1 / -1;
+    margin-right: 22px;
+    color: var(--soft);
+    font-size: 12.5px;
+  }
+
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .menu > button {
+    min-height: 60px;
+    align-content: center;
+    font-size: 18px;
+  }
+
+  .own {
+    padding: 18px 8px 4px;
   }
 }

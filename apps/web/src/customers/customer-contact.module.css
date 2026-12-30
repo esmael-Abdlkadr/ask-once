@@ -38,8 +38,59 @@
   gap: 24px;
 }
 
+.contact svg {
+  display: none;
+}
+
 @media (width < 760px) {
   .person {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px 14px;
+  }
+
+  .person > span:first-child {
+    width: 56px;
+    height: 56px;
+    font-size: 23px;
+  }
+
+  .about {
+    display: contents;
+  }
+
+  .contact {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 8px;
+  }
+
+  .contact a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 16px;
+    border-radius: var(--round);
+    background: var(--mist);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .contact a:active {
+    background: var(--line);
+  }
+
+  .contact svg {
+    display: block;
+    flex: none;
+    color: var(--soft);
+  }
+
+  .actions {
+    position: absolute;
+    top: -8px;
+    right: 0;
+    gap: 20px;
   }
 }

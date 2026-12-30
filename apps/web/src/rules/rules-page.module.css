@@ -103,3 +103,59 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (width < 760px) {
+  .page {
+    gap: 18px;
+  }
+
+  .columns {
+    gap: 34px;
+  }
+
+  .list {
+    gap: 0;
+  }
+
+  .list a {
+    margin: 0;
+    padding: 16px 0;
+    border-radius: 0;
+  }
+
+  .list li + li a {
+    border-top: 1px solid var(--line);
+  }
+
+  .list a:hover {
+    background: none;
+  }
+
+  .text strong {
+    font-size: 20px;
+  }
+
+  .text small {
+    font-size: 15px;
+  }
+
+  .own {
+    justify-items: stretch;
+    padding: 22px 20px 20px;
+    border-radius: 22px;
+    background: var(--mist);
+  }
+
+  .own h2 {
+    font-size: 22px;
+  }
+
+  .own p {
+    font-size: 16px;
+  }
+
+  .own > input {
+    height: 50px;
+    font-size: 18px;
+  }
+}
