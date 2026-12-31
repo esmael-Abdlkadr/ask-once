@@ -99,9 +99,13 @@ test('adds a task, reminds in time and finishes it', async ({ page }) => {
   const task = page.getByRole('checkbox', { name: 'Order new gloves' });
   await expect(task).not.toBeChecked();
 
+  const reminder = page.getByRole('alert').filter({ hasText: 'Order new gloves' });
+  const otherReminder = page.getByRole('alert').filter({ hasNotText: 'Order new gloves' });
+  await page.addLocatorHandler(otherReminder, async () => {
+    await otherReminder.getByRole('button', { name: 'Close' }).click();
+  });
   await page.clock.fastForward('01:00:10');
-  const reminder = page.getByRole('alert');
-  await expect(reminder).toContainText('Order new gloves');
+  await expect(reminder).toBeVisible();
   await reminder.getByRole('button', { name: 'Done' }).click();
   await expect(reminder).toBeHidden();
   await expect(task).toBeChecked();
